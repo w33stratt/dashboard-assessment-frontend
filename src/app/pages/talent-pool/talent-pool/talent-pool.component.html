@@ -1,0 +1,5 @@
+@if (role === 'USER') {
+    <app-detail-talent-report></app-detail-talent-report>
+} @else if (role === 'MANAGER' || role === 'SM' || role === 'PDCA' || role === 'HCBP' || role === 'VP' || role === 'DIREKSI') {
+    <app-talent-report></app-talent-report>
+}

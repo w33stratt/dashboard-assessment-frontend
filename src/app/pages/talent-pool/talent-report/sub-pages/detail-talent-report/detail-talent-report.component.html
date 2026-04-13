@@ -1,0 +1,712 @@
+<div class="flex flex-col gap-4">
+  <app-headerbar></app-headerbar>
+
+  <div class="p-4 border border-primary-border rounded-[40px] bg-neutral-10 flex flex-col gap-6">
+    <div class="grid gap-4" [class]="role !== 'USER' ? 'grid-cols-3' : 'grid-cols-1'">
+      @if (role !== 'USER') {
+      <app-button type="primary" class="w-fit" (click)="backToPreviousPage()">
+        <fa-icon [icon]="faChevronLeft" class="text-xs"></fa-icon>
+        <span>Back</span>
+      </app-button>
+      }
+      <div class="font-semibold m-auto justify-self-center text-xl">Detail</div>
+    </div>
+    @if (loadingAssessmentDetail) {
+    <div class="w-full py-3 text-center">
+      <app-loading-spinner [loading]="true"></app-loading-spinner>
+    </div>
+    } @else {
+    <div class="flex flex-col gap-4">
+      <div class="text-center">
+        <img class="w-24 h-24 rounded-full mx-auto" [src]="userDetail.personalImage" alt="Profile Picture" />
+        <h3 class="mt-4 text-lg font-medium">{{ userDetail.personalName }}</h3>
+        <p class="mt-2 text-gray-500">{{ userDetail.personalEmail }}</p>
+        <p class="mt-1 text-gray-400">{{ userDetail.personalTitle }}</p>
+      </div>
+      <div class="-mx-4 bg-primary-bg-2 p-6">
+        <div class="flex justify-between items-center">
+          <div class="flex flex-col">
+            <div
+              class="size-9 border border-primary-border bg-white flex justify-center items-center rounded-full mx-auto">
+              <img class="size-5" src="./../../../../../../assets/icons/account_balance.svg" alt="Dinas Picture" />
+            </div>
+            <div class="truncate text-sm text-center">
+              <p class="text-gray-500 mt-2">Dinas</p>
+              <p class="font-semibold">{{ userDetail.personalUnit ? userDetail.personalUnit.slice(0,2) : '-' }}</p>
+            </div>
+          </div>
+          <hr class="bg-primary-border w-[1px] h-20" />
+          <div class="flex flex-col">
+            <div
+              class="size-9 border border-primary-border bg-white flex justify-center items-center rounded-full mx-auto">
+              <img class="size-5" src="./../../../../../../assets/icons/account_box.svg" alt="Unit Picture" />
+            </div>
+            <div class="truncate text-sm text-center">
+              <p class="text-gray-500 mt-2">Unit</p>
+              <p class="font-semibold">{{ userDetail.personalUnit }}</p>
+            </div>
+          </div>
+          <hr class="bg-primary-border w-[1px] h-20" />
+          <div class="flex flex-col">
+            <div
+              class="size-9 border border-primary-border bg-white flex justify-center items-center rounded-full mx-auto">
+              <img class="size-5" src="./../../../../../../assets/icons/camera_front.svg" alt="Nopeg Picture" />
+            </div>
+            <div class="truncate text-sm text-center">
+              <p class="text-gray-500 mt-2">Nopeg</p>
+              <p class="font-semibold">{{ userDetail.personalNumber }}</p>
+            </div>
+          </div>
+          <hr class="bg-primary-border w-[1px] h-20" />
+          <div class="flex flex-col">
+            <div
+              class="size-9 border border-primary-border bg-white flex justify-center items-center rounded-full mx-auto">
+              <img class="size-5" src="./../../../../../../assets/icons/school.svg" alt="Education Picture" />
+            </div>
+            <div class="truncate text-sm text-center">
+              <p class="text-gray-500 mt-2">Pendidikan Terakhir</p>
+              <p class="font-semibold">{{ userDetail.personalLastEducation }}</p>
+            </div>
+          </div>
+          <hr class="bg-primary-border w-[1px] h-20" />
+          <div class="flex flex-col">
+            <div
+              class="size-9 border border-primary-border bg-white flex justify-center items-center rounded-full mx-auto">
+              <img class="size-5" src="./../../../../../../assets/icons/assignment.svg" alt="TOEIC Picture" />
+            </div>
+            <div class="truncate text-sm text-center">
+              <p class="text-gray-500 mt-2">Nilai TOEIC</p>
+              <p class="font-semibold">{{ userDetail.personalToeic }}</p>
+            </div>
+          </div>
+          <hr class="bg-primary-border w-[1px] h-20" />
+          <div class="flex flex-col">
+            <div
+              class="size-9 border border-primary-border bg-white flex justify-center items-center rounded-full mx-auto">
+              <img class="size-5" src="./../../../../../../assets/icons/call_to_action.svg" alt="Birthday Picture" />
+            </div>
+            <div class="truncate text-sm text-center">
+              <p class="text-gray-500 mt-2">Tanggal Lahir</p>
+              <p class="font-semibold">{{ 'userDetail.birthDate' }}</p>
+            </div>
+          </div>
+          <hr class="bg-primary-border w-[1px] h-20" />
+          <div class="flex flex-col">
+            <div
+              class="size-9 border border-primary-border bg-white flex justify-center items-center rounded-full mx-auto">
+              <img class="size-5" src="./../../../../../../assets/icons/assistant.svg" alt="Age Picture" />
+            </div>
+            <div class="truncate text-sm text-center">
+              <p class="text-gray-500 mt-2">Usia</p>
+              <p class="font-semibold">{{ 'userDetail.age' }} Tahun</p>
+            </div>
+          </div>
+          <hr class="bg-primary-border w-[1px] h-20" />
+          <div class="flex flex-col">
+            <div
+              class="size-9 border border-primary-border bg-white flex justify-center items-center rounded-full mx-auto">
+              <img class="size-5" src="./../../../../../../assets/icons/date_range.svg" alt="Date Picture" />
+            </div>
+            <div class="truncate text-sm text-center">
+              <p class="text-gray-500 mt-2">Employee Date</p>
+              <p class="font-semibold">{{ userDetail.personalDateEmployment | date: 'dd MMMM YYYY' }}</p>
+            </div>
+          </div>
+          <hr class="bg-primary-border w-[1px] h-20" />
+          <div class="flex flex-col">
+            <div
+              class="size-9 border border-primary-border bg-white flex justify-center items-center rounded-full mx-auto">
+              <img class="size-5" src="./../../../../../../assets/icons/settings_input_svideo.svg"
+                alt="Active Work Period Picture" />
+            </div>
+            <div class="truncate text-sm text-center">
+              <p class="text-gray-500 mt-2">Masa Kerja Aktif</p>
+              <p class="font-semibold">{{ calculateWorkPeriod(userDetail.personalDateEmployment) }}</p>
+            </div>
+          </div>
+          <hr class="bg-primary-border w-[1px] h-20" />
+          <div class="flex flex-col">
+            <div
+              class="size-9 border border-primary-border bg-white flex justify-center items-center rounded-full mx-auto">
+              <img class="size-5" src="./../../../../../../assets/icons/wc.svg" alt="WC Picture" />
+            </div>
+            <div class="truncate text-sm text-center">
+              <p class="text-gray-500 mt-2">Jenis Kelamin</p>
+              <p class="font-semibold">{{ userDetail.personalGender }}</p>
+            </div>
+          </div>
+          <hr class="bg-primary-border w-[1px] h-20" />
+          <div class="flex flex-col">
+            <div
+              class="size-9 border border-primary-border bg-white flex justify-center items-center rounded-full mx-auto">
+              <img class="size-5" src="./../../../../../../assets/icons/user-cluster.svg" alt="Cluster Picture" />
+            </div>
+            <div class="truncate text-sm text-center">
+              <p class="text-gray-500 mt-2">Status Karyawan</p>
+              <p class="font-semibold">{{ userDetail.personalGroup }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <ng-container *ngIf="loading$ | async; else showData">
+      <div class="w-full py-3 text-center">
+        <app-loading-spinner [loading]="true"></app-loading-spinner>
+      </div>
+    </ng-container>
+    <ng-template #showData>
+      <ng-container *ngIf="assessmentData$ | async as assessmentData">
+        <div class="flex flex-col gap-4">
+          <div class="bg-primary-bg-2 rounded-full flex h-14 border border-primary-border p-1">
+            <button (click)="toggleSelectButton('assessment')"
+              [class.bg-primary-hover]="buttonSelected === 'assessment'"
+              [class.text-white]="buttonSelected === 'assessment'" class="flex-1 py-2 px-6 rounded-full">
+              List of Assessment
+            </button>
+            <button (click)="toggleSelectButton('career')" [class.bg-primary-hover]="buttonSelected === 'career'"
+              [class.text-white]="buttonSelected === 'career'" class="flex-1 py-2 px-6 rounded-full">
+              Experience of Career
+            </button>
+          </div>
+          @if (buttonSelected === 'assessment') {
+          <div class="w-full flex flex-col gap-4">
+            @for (assessmentItem of assessmentData; track assessmentItem.id; let i = $index) {
+            <div
+              class="flex flex-col gap-4 box-border border border-primary-border rounded-[40px] bg-primary-bg-2 relative"
+              [class]="expandRowIndex === i ? 'pb-4 pt-24' : 'pt-[84px]'">
+              <div
+                class="absolute top-0 right-0 left-0 border border-primary-border rounded-[40px] bg-primary-hover p-4 flex justify-between items-center">
+                <div class="flex gap-3 text-neutral-10 items-center">
+                  <div>
+                    <div class="text-xs text-neutral-40">Jabatan Saat Ini</div>
+                    <div class="text-sm">{{ assessmentItem.currentJabatan }}</div>
+                  </div>
+                  <span class="w-2 h-2 bg-primary-border rounded-full"></span>
+                  <div>
+                    <div class="text-xs text-neutral-40">Jabatan Yang Dituju</div>
+                    <div class="text-sm">{{ assessmentItem.jabatan.jabatan }}</div>
+                  </div>
+                  <span class="w-2 h-2 bg-primary-border rounded-full"></span>
+                  <div>
+                    <div class="text-xs text-neutral-40">Tanggal Assessment</div>
+                    <div class="text-sm">{{ assessmentItem.assessmentDate | date: 'dd/MM/yyyy' }}</div>
+                  </div>
+                  @if (assessmentItem.status !== 'Reject') {
+                  <span class="w-2 h-2 bg-primary-border rounded-full"></span>
+                  <div>
+                    <div class="text-xs text-neutral-40">Masa Berlaku Assessment</div>
+                    <div class="text-p-sm tracking-[0.5px] w-fit mx-auto px-2" [ngClass]="{
+                                'border border-tertiary-tx-green text-tertiary-tx-green rounded-full bg-tertiary-bg-green': assessmentItem.validUntil
+                              }">
+                      {{ assessmentItem.validUntil ? (assessmentItem.validUntil | getTimeRemaining) : '-' }}
+                    </div>
+                  </div>
+                  <div>
+                    <div class="text-xs text-neutral-40">Rekomendasi Final</div>
+                    <div class="text-sm border rounded-full px-2 w-fit" [ngClass]="{
+                                'text-tertiary-tx-blue border-tertiary-tx-blue bg-tertiary-bg-blue': assessmentItem.finalRecommendation === 'Disarankan',
+                                'text-tertiary-tx-yellow border-tertiary-tx-yellow bg-tertiary-bg-yellow': assessmentItem.finalRecommendation === 'Dipertimbangkan',
+                                'text-tertiary-tx-red border-tertiary-tx-red bg-tertiary-bg-red': assessmentItem.finalRecommendation === 'Tidak Disarankan',
+                              }">
+                      {{ assessmentItem.finalRecommendation || '-' }}
+                    </div>
+                  </div>
+                  }
+                </div>
+
+                <div class="flex gap-4 justify-between items-center">
+                  @if (assessmentItem.status !== 'Reject') {
+                  @if (role === 'ADMIN' && assessmentItem.status !== 'Done') {
+                  <app-button (click)="showAssessmentModal(assessmentItem)" label="Edit" type="primary-hover">
+                  </app-button>
+                  }
+                  <app-button [label]="expandRowIndex === i ? 'Collapse' : 'Extend'" type="primary"
+                    (click)="toggleRowExtend(i, assessmentItem.id)">
+                    <fa-icon [icon]="expandRowIndex === i ? faEyeSlash : faEye" class="text-xs"></fa-icon>
+                  </app-button>
+                  } @else {
+                  <app-button label="Show Remark of Rejected" type="primary"
+                    (click)="showRemarkOfRejected(assessmentItem.remarkOfReject)">
+                    <fa-icon [icon]="faEye" class="text-xs"></fa-icon>
+                  </app-button>
+                  }
+                </div>
+              </div>
+
+              @if (expandRowIndex === i) {
+              @if (['ADMIN', 'PDCA', 'HCBP', 'VP'].includes(role)) {
+              @for (aspectForm of aspects.controls; track aspectForm; let j = $index) {
+              <div class="flex flex-col gap-4 relative bg-primary-bg-2 pt-[84px] px-4">
+                <div class="absolute top-0 right-0 left-0 p-4 flex justify-between items-center">
+                  <div class="flex gap-3 text-neutral-10 items-center">
+                    <div>
+                      <div class="text-xs text-neutral-60">Aspek</div>
+                      <div class="text-sm text-black">{{ aspectForm.value.aspect }}</div>
+                    </div>
+                    <span class="w-2 h-2 bg-primary-border rounded-full"></span>
+                    <div>
+                      <div class="text-xs text-neutral-60">Total Score (%)</div>
+                      <div class="text-sm text-black">{{ percentagePerAspect[j] }}</div>
+                    </div>
+                    <span class="w-2 h-2 bg-primary-border rounded-full"></span>
+                    <div>
+                      <div class="text-xs text-neutral-60">Rekomendasi</div>
+                      <div
+                        class="text-p-sm tracking-[0.5px] border border-tertiary-br-blue text-tertiary-tx-blue rounded-full bg-tertiary-bg-blue w-fit mx-auto px-2">
+                        {{ percentagePerAspect[j] | recommendation: aspectForm.value.aspect }}
+                      </div>
+                    </div>
+                  </div>
+                  <div>
+                    <app-button [label]="isCollapseActive[j] ? 'Collapse' : 'Extend'" type="primary-full"
+                      (click)="toggleCollapse(j)">
+                      <fa-icon [icon]="isCollapseActive[j] ? faEyeSlash : faEye" class="text-xs"></fa-icon>
+                    </app-button>
+                  </div>
+                </div>
+                <hr class="w-full border-t border-t-primary-border" />
+                @if (isCollapseActive[j]) {
+                <div class="flex flex-col gap-4">
+                  @for (clusterForm of $any(aspectForm).get('clusters')!.controls; track clusterForm; let k = $index) {
+                  <div class="border border-primary-border rounded-[80px] bg-neutral-10 p-3">
+                    <div class="flex gap-3 items-center">
+                      <div class="min-w-max flex flex-col gap-1">
+                        <div class="text-neutral-500 text-xs">Cluster Competency</div>
+                        <div class="text-center font-semibold text-sm">{{ clusterForm.value.cluster }}</div>
+                      </div>
+                      <div class="flex-grow flex flex-col gap-3 border-l border-l-primary-border px-4">
+                        <table class="w-full">
+                          <thead>
+                            <tr
+                              class="text-center border border-b-2 border-x-white border-t-white border-b-primary-hover text-xs tracking-[0.5px] table-auto">
+                              <th class="p-2 w-0">Desc</th>
+                              @for (competencyForm of $any(clusterForm).get('competencies')!.controls; track
+                              competencyForm) {
+                              @if (competencyForm.value.min > 0) {
+                              <th class="p-2">{{ competencyForm.value.competency }}</th>
+                              }
+                              }
+                              @if (aspectForm.value.aspect === 'Kompetensi' && assessmentDetail.jabatan.jenisJabatan ===
+                              'Struktural') {
+                              <th class="p-2">Percentage (%)</th>
+                              }
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr class="text-center text-xs tracking-[0.5px] border-b border-b-primary-border">
+                              <td class="px-2 py-6">Requirement</td>
+                              @for (competencyForm of $any(clusterForm).get('competencies')!.controls; track
+                              competencyForm) {
+                              @if (competencyForm.value.min > 0) {
+                              <td>
+                                <input [value]="competencyForm.value.min"
+                                  class="border w-6 h-10 text-center border-primary-border outline-none rounded-full text-p-md text-black appearance-none disabled:border-none disabled:bg-white"
+                                  type="text" disabled />
+                              </td>
+                              }
+                              }
+                              @if (aspectForm.value.aspect === 'Kompetensi' && assessmentDetail.jabatan.jenisJabatan ===
+                              'Struktural') {
+                              <td>
+                                <input [value]="clusterForm.value.bobot"
+                                  class="border w-6 h-10 text-center border-primary-border outline-none rounded-full text-p-md text-black appearance-none disabled:border-none disabled:bg-white"
+                                  type="text" disabled />
+                              </td>
+                              }
+                            </tr>
+                            <tr class="text-center text-xs tracking-[0.5px]">
+                              <td class="py-6">Score</td>
+                              @for (competencyForm of $any(clusterForm).get('competencies')!.controls; track
+                              competencyForm) {
+                              @if (competencyForm.value.min > 0) {
+                              <td>
+                                <input [value]="competencyForm.value.score"
+                                  class="border w-6 h-10 text-center outline-none rounded-full text-p-md appearance-none"
+                                  [class]="competencyForm.value.score >= competencyForm.value.min ? 'bg-[#CFF2CC] text-[#0FBD00]' : 'bg-[#F2CCCC] text-[#BD0000]'"
+                                  type="text" disabled />
+                              </td>
+                              }
+                              }
+                              @if (aspectForm.value.aspect === 'Kompetensi' && assessmentDetail.jabatan.jenisJabatan ===
+                              'Struktural') {
+                              <td>
+                                <input
+                                  [value]="percentagePerCluster[$any(aspectForm).get('clusters')!.controls.length * i + j]"
+                                  class="border w-8 h-10 text-center outline-none rounded-full text-p-md appearance-none bg-neutral-40"
+                                  type="text" disabled />
+                              </td>
+                              }
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </div>
+                  }
+                </div>
+                }
+              </div>
+              }
+              }
+              <div class="px-4">
+                <div class="flex flex-col gap-3">
+                  @if (role === 'ADMIN') {
+                  <div class="flex justify-between items-center">
+                    <h1>Tracking assesement</h1>
+                    <app-button (click)="showAssessmentDetailModal()" label="Detail Assessor" type="primary-underline">
+                    </app-button>
+                  </div>
+                  }
+                  <app-tracking-assessment [data]="assessmentTrack" [isShowTitle]="role !== 'ADMIN'">
+                  </app-tracking-assessment>
+                </div>
+                @if (role === 'ADMIN') {
+                <app-document-uploaded [documentName]="document.docName" [uploadDate]="document.createdAt"
+                  [uploadBy]="document.createdBy" [profilePictureUrl]="document.docPath">
+                </app-document-uploaded>
+                }
+              </div>
+              }
+            </div>
+            }
+          </div>
+          } @else if (buttonSelected === 'career') {
+          <div class="flex gap-4 flex-row">
+            <div class="m-auto w-[20px] h-[20px] bg-primary-hover rounded-full"></div>
+            <div class="w-full border border-primary-border rounded-full bg-[#F1F5FB] p-3">
+              <div class="flex flex-col p-4">
+                <div class="flex justify-between">
+                  <h1 class="text-lg text-primary-hover text-[16px]">
+                    TDI-2 (Digital Solution)
+                  </h1>
+                  <h1 class="text-sm text-[#616161] my-auto text-[14px]">
+                    01 August 2023 - Present
+                  </h1>
+                </div>
+                <h1 class="text-sm text-[#616161]">ICT Engineer</h1>
+              </div>
+            </div>
+          </div>
+          }
+        </div>
+        <div class="min-w-full text-center py-3 text-gray-500"
+          *ngIf="assessmentData.length <= 0 && buttonSelected == 'assessment'">
+          <fa-icon [icon]="faSadTear"></fa-icon>
+          Sorry, data is empty.
+        </div>
+      </ng-container>
+    </ng-template>
+    }
+  </div>
+</div>
+
+@if (isAssessmentModalActive) {
+<app-modal title="Edit Assesment" [isCloseIconActive]="true" (closeModalEvent)="closeAssessmentModal()">
+  <!-- Modal body -->
+  <app-modal-body>
+    <div class="w-full">
+      <app-input-select label="Jabatan Yang Dituju" [data]="masterDataJabatan" [isRequired]="true"
+        [abstractControl]="formAssessment.controls['jabatanId']"
+        [isDisabled]="assessmentTrack.statusInitialReview === 'Done'" />
+    </div>
+    <div class="w-full">
+      <app-input-date label="Tanggal Assessment" [isRequired]="true"
+        [abstractControl]="formAssessment.controls['assessmentDate']" />
+    </div>
+    <div class="w-full">
+      <app-input-select label="Nama Assessor 1" [data]="assessorData" [isRequired]="true"
+        [abstractControl]="formAssessment.controls['assessorOneUsername']"
+        [isDisabled]="assessmentTrack.statusInitialReview === 'Done'" />
+    </div>
+    <div class="w-full">
+      <app-input-select label="Nama Assessor 2" [data]="assessorData" [isRequired]="true"
+        [abstractControl]="formAssessment.controls['assessorTwoUsername']"
+        [isDisabled]="assessmentTrack.statusInitialReview === 'Done'" />
+    </div>
+    <div class="flex flex-col gap-3">
+      <div class="flex justify-between items-center">
+        <div>
+          <div class="font-semibold">
+            List of Assessor QC
+            <span class="text-tertiary-tx-red text-p-md">*</span>
+          </div>
+          <div class="text-gray-500 text-xs">
+            You can multi select for Assessor QC
+          </div>
+        </div>
+        @if (assessmentTrack.statusQcReview !== 'Done') {
+        <app-button label="Add New Assessor QC" type="primary-full" (click)="addAssessorQc()">
+        </app-button>
+        }
+      </div>
+      <hr class="w-full border-t border-t-primary-border" />
+      <table class="w-full">
+        <thead>
+          <tr
+            class="text-center border border-b-2 border-x-white border-t-white border-b-primary-hover text-p-md tracking-[0.5px] table-auto">
+            <th nowrap="nowrap" class="p-2">No.</th>
+            <th nowrap="nowrap" class="p-2 w-full">Nama Assessor QC</th>
+            <th nowrap="nowrap" class="p-2 min-w-[400px]">Aspect</th>
+            <th nowrap="nowrap" class="p-2">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (itemForm of assessorQC.controls; track itemForm; let i = $index) {
+          <tr
+            class="text-center border border-x-white border-t-white border-b-1 border-b-primary-border text-p-md tracking-[0.5px]">
+            <td class="p-4">{{ i + 1 }}</td>
+            <td>
+              <div class="max-w-[500px] mx-auto">
+                <app-input-small-select [data]="assessorQCData"
+                  [abstractControl]="$any(itemForm).controls['assessorPersonnelNumber']"
+                  [isDisabled]="assessmentTrack.statusQcReview === 'Done'">
+                </app-input-small-select>
+              </div>
+            </td>
+            <td>
+              <div class="flex justify-center gap-2">
+                @for (aspect of aspectData; track aspect) {
+                <span class="border border-primary-border p-2 rounded-full flex items-center w-fit gap-1">
+                  <input type="checkbox" [checked]="itemForm.value.aspect.includes(aspect)" [value]="aspect"
+                    class="cursor-pointer pr-2" (change)="onCheckboxChange($event, i)"
+                    [disabled]="assessmentTrack.statusQcReview === 'Done'" />
+                  {{ aspect }}
+                </span>
+                }
+              </div>
+            </td>
+            <td>
+              <div class="flex justify-center">
+                @if (i > 0) {
+                @if (assessmentTrack.statusQcReview !== 'Done') {
+                <app-button (click)="deleteAssessorQc(i)" type="action-danger">
+                  <fa-icon [icon]="faTrash"></fa-icon>
+                </app-button>
+                }
+                }
+              </div>
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </app-modal-body>
+  <!-- Modal footer -->
+  <app-modal-footer>
+    <app-button (click)="showRejectAssessmentModal()" type="danger" label="Reject Assesment" [isFull]="true" />
+    <button (click)="onSubmit()"
+      class="text-p-md font-semibold text-neutral-10 border border-primary-hover rounded-full px-4 py-3 transition-all"
+      type="button" [disabled]="formAssessment.invalid" [class]="
+          formAssessment.invalid ?
+            'bg-slate-300 pointer-events-none' : 
+            'bg-primary-hover hover:bg-blue-800'
+        ">
+      Submit
+    </button>
+  </app-modal-footer>
+</app-modal>
+} @else if (isAccessorModalActive) {
+<app-modal title="Detail Assessor">
+  <!-- Modal body -->
+  <app-modal-body>
+    <div class="relative w-full flex items-center justify-center">
+      <div class="absolute inset-0 flex items-center">
+        <div class="w-1/2 border-t border-gray-300"></div>
+      </div>
+      <div class="relative z-10 bg-white px-3 text-gray-500">
+        Assessor Initial Review
+      </div>
+      <div class="absolute inset-0 flex items-center justify-end">
+        <div class="w-1/2 border-t border-gray-300"></div>
+      </div>
+    </div>
+
+    <div class="w-full border border-primary-border rounded-full p-4">
+      <div class="grid grid-cols-11 justify-between items-center">
+        <div class="flex-col col-span-3">
+          <h1 class="text-[#9E9E9E] text-sm font-semibold text-center">
+            Name Assessor 1
+          </h1>
+          <p class="text-black font-semibold text-sm text-center">
+            {{ assessmentDetail.assessorOneName }}
+          </p>
+        </div>
+        <span class="w-2 h-2 bg-primary-border rounded-full mx-auto"></span>
+        <div class="flex-col col-span-3">
+          <h1 class="text-[#9E9E9E] text-sm font-semibold text-center">
+            Upload Document Date
+          </h1>
+          @if (assessmentDetail.assessorOneUsername === document.createdBy) {
+          <p class="text-black font-semibold text-sm text-center">{{ document.createdAt | date: 'dd/MM/yyyy' }}</p>
+          } @else {
+          <p class="text-black font-semibold text-sm text-center">-</p>
+          }
+        </div>
+        <span class="w-2 h-2 bg-primary-border rounded-full mx-auto"></span>
+        <div class="flex-col col-span-3">
+          <h1 class="text-[#9E9E9E] text-sm font-semibold text-center">
+            Send to Next Step Date
+          </h1>
+          @if (assessmentDetail.assessorOneUsername === assessmentTrack.initialReviewBy) {
+          <p class="text-black font-semibold text-sm text-center">
+            {{ assessmentTrack.initialReviewDate ? (assessmentTrack.initialReviewDate | date: 'dd/MM/yyyy') : '-' }}
+          </p>
+          } @else {
+          <p class="text-black font-semibold text-sm text-center">-</p>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="w-full border border-primary-border rounded-full p-4">
+      <div class="grid grid-cols-11 justify-between items-center">
+        <div class="flex-col col-span-3">
+          <h1 class="text-[#9E9E9E] text-sm font-semibold text-center">
+            Name Assessor 2
+          </h1>
+          <p class="text-black font-semibold text-sm text-center">
+            {{ assessmentDetail.assessorTwoName }}
+          </p>
+        </div>
+        <span class="w-2 h-2 bg-primary-border rounded-full mx-auto"></span>
+        <div class="flex-col col-span-3">
+          <h1 class="text-[#9E9E9E] text-sm font-semibold text-center">
+            Upload Document Date
+          </h1>
+          @if (assessmentDetail.assessorTwoUsername === document.createdBy) {
+          <p class="text-black font-semibold text-sm text-center">{{ document.createdAt | date: 'dd/MM/yyyy' }}</p>
+          } @else {
+          <p class="text-black font-semibold text-sm text-center">-</p>
+          }
+        </div>
+        <span class="w-2 h-2 bg-primary-border rounded-full mx-auto"></span>
+        <div class="flex-col col-span-3">
+          <h1 class="text-[#9E9E9E] text-sm font-semibold text-center">
+            Send to Next Step Date
+          </h1>
+          @if (assessmentDetail.assessorTwoUsername === assessmentTrack.initialReviewBy) {
+          <p class="text-black font-semibold text-sm text-center">
+            {{ assessmentTrack.initialReviewDate ? (assessmentTrack.initialReviewDate | date: 'dd/MM/yyyy') : '-' }}
+          </p>
+          } @else {
+          <p class="text-black font-semibold text-sm text-center">-</p>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="relative w-full flex items-center justify-center">
+      <div class="absolute inset-0 flex items-center">
+        <div class="w-1/2 border-t border-gray-300"></div>
+      </div>
+      <div class="relative z-10 bg-white px-3 text-gray-500">
+        Assessor QC (Second Opinion)
+      </div>
+      <div class="absolute inset-0 flex items-center justify-end">
+        <div class="w-1/2 border-t border-gray-300"></div>
+      </div>
+    </div>
+    @for (assessorQcItem of assessmentDetail.assessor_qc; track assessorQcItem.id; let i = $index) {
+    <div class="w-full border border-primary-border rounded-full p-4">
+      <div class="grid grid-cols-9 justify-between items-center">
+        <div class="flex-col col-span-4">
+          <h1 class="text-[#9E9E9E] text-sm font-semibold text-center">
+            Name Assessor QC {{ i + 1 }}
+          </h1>
+          <p class="text-black font-semibold text-sm text-center">
+            {{ assessorQcItem.assessorName }}
+          </p>
+        </div>
+        <span class="w-2 h-2 bg-primary-border rounded-full mx-auto"></span>
+        <div class="flex-col col-span-4">
+          <h1 class="text-[#9E9E9E] text-sm font-semibold text-center">
+            Send to Next Step Date
+          </h1>
+          @if (assessorQcItem.assessorPersonnelNumber === assessmentTrack.qcReviewBy) {
+          <p class="text-black font-semibold text-sm text-center">
+            {{ assessmentTrack.qcReviewDate ? (assessmentTrack.qcReviewDate | date: 'dd/MM/yyyy') : '-' }}
+          </p>
+          } @else {
+          <p class="text-black font-semibold text-sm text-center">-</p>
+          }
+        </div>
+      </div>
+    </div>
+    }
+
+    <div class="relative w-full flex items-center justify-center">
+      <div class="absolute inset-0 flex items-center">
+        <div class="w-1/2 border-t border-gray-300"></div>
+      </div>
+      <div class="relative z-10 bg-white px-3 text-gray-500">
+        Finalization
+      </div>
+      <div class="absolute inset-0 flex items-center justify-end">
+        <div class="w-1/2 border-t border-gray-300"></div>
+      </div>
+    </div>
+    <div class="w-full border border-primary-border rounded-full p-4">
+      <div class="grid grid-cols-9 justify-between items-center">
+        <div class="flex-col col-span-4">
+          <h1 class="text-[#9E9E9E] text-sm font-semibold text-center">
+            Name
+          </h1>
+          <p class="text-black font-semibold text-sm text-center">
+            {{ assessmentTrack.finalizationBy ?? '-' }}
+          </p>
+        </div>
+        <span class="w-2 h-2 bg-primary-border rounded-full mx-auto"></span>
+        <div class="flex-col col-span-4">
+          <h1 class="text-[#9E9E9E] text-sm font-semibold text-center">
+            Finalize
+          </h1>
+          <p class="text-black font-semibold text-sm text-center">
+            {{ assessmentTrack.finalizationDate ? (assessmentTrack.finalizationDate | date: 'dd/MM/yyyy') : '-' }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </app-modal-body>
+  <!-- Modal footer -->
+  <app-modal-footer gridCols="grid-cols-1">
+    <app-button [isFull]="true" (click)="closeAssessmentDetailModal()" type="primary-full" label="Okay" />
+  </app-modal-footer>
+</app-modal>
+}
+@if (isRejectAssessmentModalActive) {
+<app-modal title="Reject Assessment">
+  <!-- Modal body -->
+  <app-modal-body>
+    <app-input-text id="status" label="Status" [abstractControl]="formReject.controls['status']" [isDisabled]="true" />
+    <app-input-textarea id="remarkOfReject" label="Remark Of Reject Assessment"
+      [abstractControl]="formReject.controls['remarkOfReject']" [isRequired]="true"
+      [isDisabled]="!isAssessmentModalActive" />
+  </app-modal-body>
+  <!-- Modal footer -->
+  <app-modal-footer [gridCols]="isAssessmentModalActive ? 'grid-cols-2' : 'grid-cols-1'">
+    @if (isAssessmentModalActive) {
+    <button (click)="closeRejectAssessmentModal()"
+      class="text-p-md font-semibold bg-neutral-10 text-tertiary-tx-red border border-tertiary-tx-red rounded-full px-4 py-3 hover:bg-red-100 transition-all"
+      type="button">
+      Cancel
+    </button>
+    <button (click)="rejectAssessment()"
+      class="text-p-md font-semibold text-neutral-10 border border-primary-hover rounded-full px-4 py-3 transition-all"
+      type="button" [disabled]="formReject.invalid" [class]="
+            formReject.invalid ?
+              'bg-slate-300 pointer-events-none' : 
+              'bg-primary-hover hover:bg-blue-800'
+          ">
+      Submit
+    </button>
+    } @else {
+    <button (click)="closeRejectAssessmentModal()"
+      class="text-p-md font-semibold bg-neutral-10 text-tertiary-tx-red border border-tertiary-tx-red rounded-full px-4 py-3 hover:bg-red-100 transition-all"
+      type="button">
+      Close
+    </button>
+    }
+  </app-modal-footer>
+</app-modal>
+}

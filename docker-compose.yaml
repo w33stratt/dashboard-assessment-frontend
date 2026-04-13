@@ -1,0 +1,17 @@
+version: '3.6'
+services: 
+  dash-assessment-center-fe:
+    image: th/dash-assessment-center-fe
+    container_name: th-dash-assessment-center-fe
+    restart: always
+    ports: 
+      - '3022:80'
+    environment:
+      APPLICATION_PORT: 
+      NODE_ENV: dev
+    networks:
+      - microservice_network
+networks:
+  microservice_network: 
+    external: 
+      name: microservice_global_network

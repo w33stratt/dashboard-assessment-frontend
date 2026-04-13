@@ -1,0 +1,168 @@
+<div class="flex flex-col gap-4">
+  <app-headerbar></app-headerbar>
+
+  <div
+    class="p-4 border border-primary-border rounded-[40px] bg-neutral-10 flex flex-col gap-6"
+  >
+    <div class="flex flex-row justify-between items-center">
+      <h2 class="text-subheading font-medium text-neutral-100 h-14 flex items-center">
+        Master Data Min - Max Score
+      </h2>
+      <div class="flex flex-row gap-3">
+        <app-button
+          (click)="showScoreModal('CREATE')"
+          label="Add New"
+          type="primary"
+        >
+          <fa-icon [icon]="faPlusCircle" class="text-xs"></fa-icon>
+        </app-button>
+      </div>
+    </div>
+    <table class="w-full">
+      <thead>
+        <tr
+          class="text-center border border-b-2 border-x-white border-t-white border-b-primary-hover text-p-md tracking-[0.5px] table-auto"
+        >
+          <th nowrap="nowrap" class="p-2 w-0">No.</th>
+          <th nowrap="nowrap" class="p-2">Aspect</th>
+          <th nowrap="nowrap" class="p-2">Range of Score (Minimum) (%)</th>
+          <th nowrap="nowrap" class="p-2">Range of Score (Maximum) (%)</th>
+          <th nowrap="nowrap" class="p-2">Recommendation</th>
+          <th nowrap="nowrap" class="p-2 w-0">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <ng-container *ngIf="loading$ | async; else showData">
+          <tr>
+            <td colspan="6">
+              <app-loading-spinner [loading]="true"></app-loading-spinner>
+            </td>
+          </tr>
+        </ng-container>
+        <ng-template #showData>
+          <ng-container *ngIf="scoreData$ | async as scoreData">
+            <ng-container *ngIf="scoreData.length > 0; else noData">
+              <ng-container *ngIf="scoreInfo$ | async as scoreInfo">
+                <tr
+                  *ngFor="let scoreItem of scoreData; let i = index"
+                  class="text-center border border-x-white border-t-white border-b-1 border-b-primary-border text-p-md tracking-[0.5px]"
+                >
+                  <td class="p-4">{{ scoreInfo.perPage * (scoreInfo.currentPage - 1) + i + 1 }}</td>
+                  <td>{{ scoreItem.aspect.aspect }}</td>
+                  <td>{{ scoreItem.minimum }}</td>
+                  <td>{{ scoreItem.maximum }}</td>
+                  <td>{{ scoreItem.reccomendation.recommendation }}</td>
+                  <td>
+                    <div class="flex justify-center">
+                      <div class="flex mx-auto gap-1">
+                        <app-button
+                          type="action-primary"
+                          (click)="showScoreModal('EDIT', scoreItem)"
+                        >
+                          <fa-icon [icon]="faPencil"></fa-icon>
+                        </app-button>
+                        <app-button
+                          type="action-danger"
+                          (click)="deleteScore(scoreItem.id)"
+                        >
+                          <fa-icon [icon]="faTrash"></fa-icon>
+                        </app-button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              </ng-container>
+            </ng-container>
+          </ng-container>
+          <ng-template #noData>
+            <tr>
+              <td
+                class="min-w-full text-center py-3 text-gray-500"
+                colspan="14"
+              >
+                <fa-icon [icon]="faSadTear"></fa-icon>
+                Sorry, data is empty.
+              </td>
+            </tr>
+          </ng-template>
+        </ng-template>
+      </tbody>
+    </table>
+    <ng-container *ngIf="scoreInfo$ | async as scoreInfo">
+      @if (scoreInfo.totalItems > 0) {
+      <app-pagination
+        [meta]="scoreInfo"
+        (getDataEvent)="fetchDataScore($event)"
+      >
+      </app-pagination>
+      }
+    </ng-container>
+  </div>
+</div>
+
+<!-- Add Plan Modal -->
+@if (isScoreModalActive) {
+<app-modal
+  [title]="
+    (actionType | capitalizeFirstLetter) +
+    (actionType === 'CREATE' ? ' New Min - Max Score' : ' Min - Max Score')
+  "
+>
+  <!-- Modal body -->
+  <app-modal-body>
+    <app-input-select
+      label="Aspect"
+      [data]="aspectData"
+      [isRequired]="true"
+      [abstractControl]="formScore.controls['aspectId']"
+    />
+    <div class="flex gap-3">
+      <div class="w-full">
+        <app-input-number
+          placeholder="Please fill this"
+          label="Range of Score (Minimum) (%)"
+          [isRequired]="true"
+          [abstractControl]="formScore.controls['minimum']"
+        />
+      </div>
+      <div class="w-full">
+        <app-input-number
+          placeholder="Please fill this"
+          label="Range of Score (Maximum) (%)"
+          [isRequired]="true"
+          [abstractControl]="formScore.controls['maximum']"
+        />
+      </div>
+    </div>
+    <app-input-select
+      label="Recommendation"
+      [isRequired]="true"
+      [data]="recommendationData"
+      [abstractControl]="formScore.controls['recommendationId']"
+    />
+  </app-modal-body>
+  <!-- Modal footer -->
+  <app-modal-footer>
+    <button
+      (click)="closeScoreModal()"
+      class="text-p-md font-semibold bg-neutral-10 text-tertiary-tx-red border border-tertiary-tx-red rounded-full px-4 py-3 hover:bg-red-100 transition-all"
+      type="button"
+    >
+      Cancel
+    </button>
+    <button
+      (click)="onSubmit()"
+      class="text-p-md font-semibold text-neutral-10 border border-primary-hover rounded-full px-4 py-3 transition-all"
+      type="button"
+      [disabled]="formScore.invalid"
+      [class]="
+        formScore.invalid ?
+          'bg-slate-300 pointer-events-none' : 
+          'bg-primary-hover hover:bg-blue-800'
+      " 
+    >
+      Submit
+    </button>
+  </app-modal-footer>
+</app-modal>
+}

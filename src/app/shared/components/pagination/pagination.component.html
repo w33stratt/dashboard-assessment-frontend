@@ -1,0 +1,83 @@
+<div class="flex items-center justify-between">
+    <div class="flex items-center">
+      <div class="flex gap-1">
+        <div class="text-p-md tracking-[0.5px] text-neutral-60">
+          Row per page
+        </div>
+        <div class="relative text-p-md">
+          <span (click)="toggleSelectRow()" class="flex items-center cursor-pointer hover:text-sky-600 px-2">
+              <p class="mr-2">{{ meta.perPage }}</p>
+              <fa-icon [icon]="faChevronDown"></fa-icon>
+          </span>
+          @if (isSelectRowActive) {
+          <span class="absolute bg-white bottom-[100%] w-20 mb-2 shadow">
+            <p (click)="handleLimit(1)" class="text-center cursor-pointer rounded-lg border hover:bg-sky-600 hover:text-white">1</p>
+            <p (click)="handleLimit(5)" class="text-center cursor-pointer rounded-lg border hover:bg-sky-600 hover:text-white">5</p>
+            <p (click)="handleLimit(10)" class="text-center cursor-pointer rounded-lg border hover:bg-sky-600 hover:text-white">10</p>
+            <p (click)="handleLimit(20)" class="text-center cursor-pointer rounded-lg border hover:bg-sky-600 hover:text-white">20</p>
+            <p (click)="handleLimit(50)" class="text-center cursor-pointer rounded-lg border hover:bg-sky-600 hover:text-white">50</p>
+            <p (click)="handleLimit(100)" class="text-center cursor-pointer rounded-lg border hover:bg-sky-600 hover:text-white">100</p>
+          </span>
+          }
+        </div>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <div class="flex gap-1">
+        <div class="text-p-md tracking-[0.5px] text-neutral-60">Page</div>
+        <div
+          class="text-p-md tracking-[0.5px] border-solid border-2 border-primary-border text-primary-hover text-center rounded-lg w-[22px] h-[22px] flex justify-center items-center"
+        >
+          {{ meta.currentPage }}
+        </div>
+        <div class="text-p-md tracking-[0.5px] text-neutral-60">
+          of {{ meta.totalPage }}
+        </div>
+      </div>
+
+      <!-- Previous button -->
+      <button
+        class="text-p-md tracking-[0.5px] border-solid border-2 border-primary-border text-primary-hover text-center rounded-lg w-[22px] h-[22px] flex justify-center items-center hover:bg-primary-hover hover:text-white"
+        (click)="
+          onPageChange(meta.currentPage - 1, meta.perPage)
+        "
+        [disabled]="meta.currentPage === 1"
+      >
+        <fa-icon [icon]="faArrowLeft"></fa-icon>
+      </button>
+
+      <!-- Current button -->
+      @if (meta.currentPage - 1 >= 1) {
+      <button 
+        (click)="onSelectPage(meta.currentPage - 1)" 
+        class="text-p-md tracking-[0.5px] border-solid border-2 border-primary-border text-primary-hover hover:bg-primary-border text-center rounded-lg w-[22px] h-[22px] flex justify-center items-center"
+      >
+        {{ meta.currentPage - 1  }}
+      </button>
+      }
+      <button 
+        class="text-p-md tracking-[0.5px] text-white border-solid border-2 border-primary-hover bg-primary-hover text-center rounded-lg w-[22px] h-[22px] flex justify-center items-center"
+      >
+          {{ meta.currentPage }}
+      </button>
+      @if (meta.totalPage >= meta.currentPage + 1) {
+      <button 
+        (click)="onSelectPage(meta.currentPage + 1)"  
+        class="text-p-md tracking-[0.5px] border-solid border-2 border-primary-border text-primary-hover hover:bg-primary-border text-center rounded-lg w-[22px] h-[22px] flex justify-center items-center"
+      >
+        {{ meta.currentPage + 1 }}
+      </button>
+      }
+
+      <!-- Next button -->
+      <button
+        class="text-p-md tracking-[0.5px] border-solid border-2 border-primary-border text-primary-hover text-center rounded-lg w-[22px] h-[22px] flex justify-center items-center hover:bg-primary-hover hover:text-white"
+        (click)="
+          onPageChange(meta.currentPage + 1, meta.perPage)
+        "
+        [disabled]="meta.currentPage === meta.totalPage"
+      >
+        <fa-icon [icon]="faArrowRight"></fa-icon>
+      </button>
+    </div>
+</div>

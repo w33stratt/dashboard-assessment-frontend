@@ -1,0 +1,111 @@
+<div class="flex flex-col gap-4">
+  <app-headerbar></app-headerbar>
+
+  <div 
+    class="p-4 border border-primary-border rounded-[40px] bg-neutral-10 flex flex-col gap-6"
+  >
+    <div class="overflow-x-auto">
+      <table class="w-full">
+        <tr
+          class="text-center border border-b-2 border-x-white border-t-white border-b-primary-hover text-p-md tracking-[0.5px] table-auto">
+          <th class="p-2 w-0">No.</th>
+          <th class="p-2">Tanggal Assessment</th>
+          <th class="p-2 w-[100px]">Dinas</th>
+          <th class="p-2">Unit</th>
+          <th class="p-2">Nopeg</th>
+          <th class="p-2">Nama Pegawai</th>
+          <th class="p-2">Jabatan Saat Ini</th>
+          <th class="p-2">Jabatan Yang Dituju</th>
+          <th class="p-2">Nama Assessor 1</th>
+          <th class="p-2">Nama Assessor 2</th>
+          <th class="p-2">Action</th>
+        </tr>
+        <ng-container *ngIf="loading$ | async; else showData">
+          <tr>
+            <td colspan="10">
+              <app-loading-spinner [loading]="true"></app-loading-spinner>
+            </td>
+          </tr>
+        </ng-container>
+        <ng-template #showData>
+          <ng-container *ngIf="assessmentData$ | async as assessmentData">
+            <ng-container *ngIf="assessmentData.length > 0; else noData">
+              <ng-container *ngIf="assessmentInfo$ | async as assessmentInfo">
+                @for (assessmentItem of assessmentData; track assessmentItem.id; let i = $index) {
+                  <tr class="text-center border border-x-white border-t-white border-b-1 border-b-primary-border text-p-md tracking-[0.5px]\">
+                    <td class="p-4">{{ assessmentInfo.perPage * (assessmentInfo.currentPage - 1) + i + 1 }}</td>
+                    <td class="px-4">{{ assessmentItem.assessmentDate | date: 'dd/MM/yyyy' }}</td>
+                    <td class="px-4">{{ assessmentItem.dinas }}</td>
+                    <td class="px-4">{{ assessmentItem.unit }}</td>
+                    <td class="px-4">{{ assessmentItem.personnelNumber }}</td>
+                    <td class="px-4">{{ assessmentItem.personnelName }}</td>
+                    <td class="px-4">{{ assessmentItem.currentJabatan }}</td>
+                    <td class="px-4">{{ assessmentItem.jabatan.jabatan }}</td>
+                    <td class="px-4">{{ assessmentItem.assessorOneName }}</td>
+                    <td class="px-4">{{ assessmentItem.assessorTwoName }}</td>
+                    <td class="px-4">
+                      <div class="flex gap-1 justify-center">
+                        <app-button type="action-primary" (click)="toggleCollapse(i, assessmentItem.id)">
+                          <fa-icon [icon]="expandRowIndex === i ? faChevronUp : faChevronDown"></fa-icon>
+                        </app-button>
+                        <app-button type="action-primary">
+                          <fa-icon [icon]="faPencil" (click)="editDraftAssessment(assessmentItem.id)"></fa-icon>
+                        </app-button>
+                      </div>
+                    </td>
+                  </tr>
+                  @if (expandRowIndex === i) {
+                    <tr class="w-full bg-primary-bg-2 text-center border border-b-2 border-x-white border-t-white border-b-primary-hover text-p-md tracking-[0.5px] table-auto">
+                      <td colspan="1" class="p-2">No.</td>
+                      <td colspan="5" class="p-2">Nama Assessor QC</td>
+                      <td colspan="5" class="p-2">Aspect</td>
+                    </tr>
+                    @for (assessorItem of assessmentItem.assessor_qc; track assessorItem.id; let j = $index) {
+                      <tr class="w-full bg-primary-bg-2 text-center border border-x-white border-t-white border-b-1 border-b-primary-border text-p-md tracking-[0.5px]">
+                        <td colspan="1" class="p-4">{{ j + 1 }}</td>
+                        <td colspan="5" class="px-4">{{ assessorItem.assessorName }}</td>
+                        <td colspan="5">
+                          <div class="flex justify-center gap-2">
+                            <span
+                              class="border border-primary-border p-2 rounded-full flex items-center w-fit gap-1"
+                            >
+                              <input type="checkbox" [checked]="assessorItem.aspect.includes('Kompetensi')" class="cursor-pointer pr-2" disabled />
+                                Kompetensi
+                            </span>
+                            <span
+                              class="border border-primary-border p-2 rounded-full flex items-center w-fit gap-1"
+                            >
+                              <input type="checkbox" [checked]="assessorItem.aspect.includes('Psikologi')" class="cursor-pointer pr-2" disabled />
+                                Psikologi
+                            </span>
+                          </div>
+                        </td>
+                      </tr>
+                    }
+                  }
+                }
+              </ng-container>
+            </ng-container>
+          </ng-container>
+          <ng-template #noData>
+            <tr>
+              <td class="min-w-full text-center py-3 text-gray-500" colspan="14">
+                <fa-icon [icon]="faSadTear"></fa-icon>
+                Sorry, data is empty.
+              </td>
+            </tr>
+          </ng-template>
+        </ng-template>
+      </table>
+    </div>
+    <ng-container *ngIf="assessmentInfo$ | async as assessmentInfo">
+      @if (assessmentInfo.totalItems > 0) {
+        <app-pagination
+          [meta]="assessmentInfo"
+          (getDataEvent)="fetchAssessmentDraft($event)"
+        >
+        </app-pagination>
+      }
+    </ng-container>
+  </div>
+</div>

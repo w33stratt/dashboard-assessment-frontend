@@ -1,0 +1,420 @@
+<div class="flex flex-col gap-4">
+  <app-headerbar></app-headerbar>
+
+  <div class="p-4 border border-primary-border rounded-[40px] bg-neutral-10 flex flex-col gap-6">
+    <div class="flex flex-col gap-6">
+      <div class="flex justify-between items-center">
+        <div class="grid grid-cols-3 gap-4 w-full">
+          <app-button type="primary" class="w-fit" (click)="backToPreviousPage()">
+            <fa-icon [icon]="faChevronLeft" class="text-xs"></fa-icon>
+            <span>Back</span>
+          </app-button>
+          <div class="font-semibold m-auto justify-self-center">{{ role === 'ADMIN' ? 'Detail' : 'Correction' }}</div>
+        </div>
+      </div>
+      <ng-container *ngIf="loading$ | async; else showData">
+        <div class="w-full py-3 text-center">
+          <app-loading-spinner [loading]="true"></app-loading-spinner>
+        </div>
+      </ng-container>
+      <ng-template #showData class="flex flex-col gap-6">
+        <div class="flex flex-col gap-6">
+          <div class="flex gap-3">
+            <div class="w-full">
+              <app-input-date 
+                label="Tanggal Assessment" 
+                [isRequired]="true" 
+                [abstractControl]="formAssessment.controls['assessmentDate']"
+                [isDisabled]="true"
+              />
+            </div>
+            <div class="w-full">
+              <app-input-text
+                label="Dinas"
+                [isRequired]="true"
+                [abstractControl]="formAssessment.controls['dinas']"
+                [isDisabled]="true"
+              />
+            </div>
+            <div class="w-full">
+              <app-input-text
+                label="Unit"
+                [isRequired]="true"
+                [abstractControl]="formAssessment.controls['unit']"
+                [isDisabled]="true"
+              />
+            </div>
+            <div class="w-full">
+              <app-input-text
+                label="Nama Pegawai"
+                [isRequired]="true"
+                [abstractControl]="formAssessment.controls['personnelName']"
+                [isDisabled]="true"
+              />
+            </div>
+            <div class="w-full">
+              <app-input-text
+                label="Nopeg"
+                [isRequired]="true"
+                [abstractControl]="formAssessment.controls['personnelNumber']"
+                [isDisabled]="true"
+              />
+            </div>
+          </div>
+          <div class="flex gap-3">
+            <div class="w-full">
+              <app-input-text
+                label="Jabatan Saat Ini"
+                [isRequired]="true"
+                [abstractControl]="formAssessment.controls['currentJabatan']"
+                [isDisabled]="true"
+              />
+            </div>
+            <div class="w-full">
+              <app-input-text
+                label="Jenis Jabatan Yang Dituju"
+                [isRequired]="true"
+                [abstractControl]="formAssessment.controls['jenisJabatan']"
+                [isDisabled]="true"
+              />
+            </div>
+            <div class="w-full">
+              <app-input-text
+                label="Jabatan Yang Dituju"
+                [isRequired]="true"
+                [abstractControl]="formAssessment.controls['jabatanDituju']"
+                [isDisabled]="true"
+              />
+            </div>
+            <div class="w-full">
+              <app-input-text
+                label="Nama Assessor 1"
+                [isRequired]="true"
+                [abstractControl]="formAssessment.controls['assessorOneName']"
+                [isDisabled]="true"
+              />
+            </div>
+            <div class="w-full">
+              <app-input-text
+                label="Nama Assessor 2"
+                [isRequired]="true"
+                [abstractControl]="formAssessment.controls['assessorTwoName']"
+                [isDisabled]="true"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-col gap-4">
+          @for (aspectForm of aspects.controls; track aspectForm; let i = $index) {
+            @if (
+              (role === 'ASSESSOR_QC' && selectedAssessorQc.aspect.includes(aspectForm.value.aspect)) || 
+              role === 'ADMIN' || role === 'ASSESSOR'
+            ) {
+              <div
+                class="flex flex-col gap-4 box-border border border-primary-border rounded-[40px] bg-primary-bg-2 relative"
+                [class]="isCollapseActive[i] ? 'px-4 pb-4 pt-24' : 'pt-[84px]'"
+              >
+                <div
+                  class="absolute top-0 right-0 left-0 border border-primary-border rounded-[40px] bg-primary-hover p-4 flex justify-between items-center"
+                >
+                  <div class="flex gap-3 text-neutral-10 items-center">
+                    <div>
+                      <div class="text-xs text-neutral-40">Aspek</div>
+                      <div class="text-sm">{{ aspectForm.value.aspect }}</div>
+                    </div>
+                    <span class="w-2 h-2 bg-primary-border rounded-full"></span>
+                    <div>
+                      <div class="text-xs text-neutral-40">Total Score (%)</div>
+                      <div class="text-sm">{{ percentagePerAspect[i] }}</div>
+                    </div>
+                    @if (role === 'ADMIN' || role === 'ASSESSOR_QC') {
+                      <span class="w-2 h-2 bg-primary-border rounded-full"></span>
+                      <div>
+                        <div class="text-xs text-neutral-40">Rekomendasi</div>
+                        <div class="text-p-sm tracking-[0.5px] border border-tertiary-br-blue text-tertiary-tx-blue rounded-full bg-tertiary-bg-blue w-fit mx-auto px-2">
+                          {{ percentagePerAspect[i] | recommendation: aspectForm.value.aspect }}
+                        </div>
+                      </div>
+                    }
+                  </div>
+                  <div>
+                    <app-button
+                      label="Collapse"
+                      type="primary"
+                      (click)="toggleCollapse(i)"
+                    >
+                      <fa-icon
+                        [icon]="isCollapseActive[i] ? faEyeSlash : faEye"
+                        class="text-xs"
+                      ></fa-icon>
+                    </app-button>
+                  </div>
+                </div>
+                @if (isCollapseActive[i]) {
+                <div class="flex flex-col gap-4">
+                  @for (clusterForm of $any(aspectForm).get('clusters')!.controls; track clusterForm; let j = $index) {
+                    <div
+                      class="border border-primary-border rounded-[80px] bg-neutral-10 p-3"
+                    >
+                      <div class="flex gap-3 items-center">
+                        <div class="min-w-max flex flex-col gap-1">
+                          <div class="text-neutral-500 text-xs">Cluster Competency</div>
+                          <div class="text-center font-semibold text-sm">
+                            {{ clusterForm.value.cluster }}
+                          </div>
+                        </div>
+                        <div
+                          class="flex-grow flex flex-col gap-3 border-l border-l-primary-border px-4"
+                        >
+                          <table class="w-full">
+                            <thead>
+                              <tr
+                                class="text-center border border-b-2 border-x-white border-t-white border-b-primary-hover text-xs tracking-[0.5px] table-auto"
+                              >
+                                <th class="p-2 w-0">Desc</th>
+                                @for (competencyForm of $any(clusterForm).get('competencies')!.controls; track competencyForm) {
+                                  @if (competencyForm.value.min > 0) {
+                                    <th class="p-2">{{ competencyForm.value.competency }}</th>
+                                  }
+                                }
+                                @if (aspectForm.value.aspect === 'Kompetensi' && formAssessment.value.jenisJabatan === 'Struktural') {
+                                  <th class="p-2 w-min">Percentage (%)</th>
+                                }
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr class="text-center text-xs tracking-[0.5px] border-b border-b-primary-border">
+                                <td class="px-2 py-6">Requirement</td>
+                                @for (competencyForm of $any(clusterForm).get('competencies')!.controls; track competencyForm) {
+                                  @if (competencyForm.value.min > 0) {
+                                    <td>
+                                      <app-input-small-text
+                                        [abstractControl]="competencyForm.controls['min']"
+                                        [isDisabled]="true"
+                                      >
+                                      </app-input-small-text>
+                                    </td>
+                                  }
+                                }
+                                @if (aspectForm.value.aspect === 'Kompetensi' && formAssessment.value.jenisJabatan === 'Struktural') {
+                                  <td>
+                                    <input
+                                      [value]="clusterForm.value.bobot"
+                                      class="border w-6 h-10 text-center border-primary-border outline-none rounded-full text-p-md text-black appearance-none disabled:border-none disabled:bg-white"
+                                      type="text"
+                                      disabled
+                                    />
+                                  </td>
+                                }
+                              </tr>
+                              <tr class="text-center text-xs tracking-[0.5px]">
+                                <td class="py-6">Score</td>
+                                @for (competencyForm of $any(clusterForm).get('competencies')!.controls; track competencyForm) {
+                                  @if (competencyForm.value.min > 0) {
+                                    <td>
+                                      <app-input-small-text
+                                        [abstractControl]="competencyForm.controls['score']"
+                                        [isDisabled]="role === 'ADMIN'"
+                                        [isShowColor]="role === 'ADMIN'"
+                                        [color]="competencyForm.value.score >= competencyForm.value.min ? 'bg-[#CFF2CC] text-[#0FBD00]' : 'bg-[#F2CCCC] text-[#BD0000]'"
+                                      >
+                                      </app-input-small-text>
+                                    </td>
+                                  }
+                                }
+                                @if (aspectForm.value.aspect === 'Kompetensi' && formAssessment.value.jenisJabatan === 'Struktural') {
+                                  <td>
+                                    <input
+                                      [value]="percentagePerCluster[$any(aspectForm).get('clusters')!.controls.length * i + j]"
+                                      class="border w-8 h-10 text-center outline-none rounded-full text-p-md appearance-none bg-neutral-40"
+                                      type="text"
+                                      disabled
+                                    />
+                                  </td>
+                                }
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    </div>
+                  }
+                </div>
+                }
+              </div>
+            }
+          }
+        </div>
+        <span class="px-2 text-xs italic text-gray-500">* Scores : min. 0 and max. 6</span>
+        <div class="flex flex-col gap-3">
+          <div class="flex justify-between items-center">
+            <div>
+              <div class="font-semibold">
+                Document
+                <span class="text-tertiary-tx-red text-p-md">*</span>
+              </div>
+              <div class="text-gray-500 text-xs">
+                Upload a document with maximal 1 MB of size & Word Only
+              </div>
+            </div>
+            @if (role === 'ASSESSOR') {
+              <button
+                (click)="showUploadFileModal()"
+                class="text-p-md font-semibold bg-primary-hover hover:bg-blue-800 text-neutral-10 border border-primary-hover rounded-full px-4 py-3 transition-all"
+                type="button"
+              >
+                Upload Document
+                <fa-icon [icon]="faUpload" class="text-xs ml-2"></fa-icon>
+              </button>
+            }
+          </div>
+          <hr class="w-full border-t border-t-primary-border" />
+          <app-document-uploaded
+            [isShowTitle]="false"
+            [documentName]="document.docName"
+            [uploadDate]="document.createdAt"
+            [uploadBy]="document.createdBy"
+            [profilePictureUrl]="document.docPath"
+          >
+          </app-document-uploaded>
+        </div>
+        <div class="flex justify-center items-center gap-4">
+          @if ((role === 'ASSESSOR_QC' && assessmentTrack.statusQcReview === 'On_Progress') || (role === 'ASSESSOR' && assessmentTrack.statusInitialReview === 'On_Progress')) {
+            @if (role === 'ASSESSOR' && assessmentTrack.statusInitialReview === 'On_Progress') {
+              <button
+                (click)="onReset()"
+                class="text-p-md font-semibold bg-neutral-10 rounded-full px-4 py-3 transition-all"
+                type="button"
+                [disabled]="false"
+                [class]="
+                  false ?
+                    'text-neutral-60 text-pointer-events-none' : 
+                    'text-red-600 hover:text-red-700'
+                "
+              >
+                Reset
+              </button>
+            }
+            <button
+              (click)="saveAsDraft()"
+              class="text-p-md font-semibold bg-neutral-10 rounded-full px-4 py-3 transition-all"
+              type="button"
+              [disabled]="formScores.invalid"
+              [class]="
+                formScores.invalid ?
+                  'border border-neutral-60 text-neutral-60 text-pointer-events-none' : 
+                  'text-primary-hover border border-primary-hover hover:bg-primary-bg-2'
+              " 
+            >
+              Save as Draft
+            </button>
+            @if (role === 'ASSESSOR_QC' && assessmentTrack.statusQcReview === 'On_Progress') {
+              <button
+                (click)="sendToPreviousStep()"
+                class="text-p-md font-semibold bg-neutral-10 rounded-full px-4 py-3 transition-all"
+                type="button"
+                [disabled]="formScores.invalid"
+                [class]="
+                  formScores.invalid ?
+                    'border border-neutral-60 text-neutral-60 text-pointer-events-none' : 
+                    'text-primary-hover border border-primary-hover hover:bg-primary-bg-2'
+                " 
+              >
+                Send to Previous Step
+              </button>
+            }
+            <button
+              (click)="sendToNextStep()"
+              class="text-p-md font-semibold text-neutral-10 border border-primary-hover rounded-full px-4 py-3 transition-all"
+              type="button"
+              [disabled]="formScores.invalid || !document.docName"
+              [class]="
+                formScores.invalid || !document.docName ?
+                  'bg-slate-300 pointer-events-none' : 
+                  'bg-primary-hover hover:bg-blue-800'
+              " 
+            >
+              Send to Next Step
+            </button>
+          } @else if (role === 'ADMIN' && assessmentTrack.statusFinalization === 'On_Progress') {
+            <button
+              (click)="sendToPreviousStep()"
+              class="text-p-md font-semibold bg-neutral-10 rounded-full px-4 py-3 transition-all"
+              type="button"
+              [disabled]="formScores.invalid"
+              [class]="
+                formScores.invalid ?
+                  'border border-neutral-60 text-neutral-60 text-pointer-events-none' : 
+                  'text-primary-hover border border-primary-hover hover:bg-primary-bg-2'
+              " 
+            >
+              Send to Previous Step
+            </button>
+            <button
+              (click)="finalize()"
+              class="text-p-md font-semibold bg-primary-hover hover:bg-blue-800 text-neutral-10 border border-primary-hover rounded-full px-4 py-3 transition-all"
+              type="button"
+            >
+              Finalize
+            </button>
+          }
+        </div>
+      </ng-template>
+    </div>
+  </div>
+</div>
+
+<!-- Add UploadFile Modal -->
+@if (isUploadFileModalActive) {
+  <app-modal title="Upload File">
+    <!-- Modal body -->
+    <app-modal-body>
+      <app-input-upload-file
+        (onFileChangeEvent)="onFileChange($event)"
+        extension="Word"
+      />
+      @if (fileName) {
+        <div class="p-2 border border-primary-border rounded-xl bg-primary-bg-2 flex justify-between">
+          <div class="flex items-center">
+            <fa-icon [icon]="faPaperclip" class="text-sm mr-2 text-gray-400"></fa-icon>
+            <span class="text-primary-main">{{ fileName }}</span>
+          </div>
+          <div class="flex gap-2">
+            <a [href]="fileUrl" class="flex" target="_blank" rel="noopener noreferrer">
+              <fa-icon [icon]="faEye" class="text-xs text-primary-hover cursor-pointer hover:text-primary-main"></fa-icon>
+            </a>
+            <fa-icon [icon]="faXmarkCircle" (click)="onDeleteFile()" class="text-xs text-red-500 cursor-pointer hover:text-red-600"></fa-icon>
+          </div>
+        </div>
+      }
+      <app-input-text
+        label="Document Name"
+        [isRequired]="true"
+        [abstractControl]="formDocument.controls['docName']"
+      />
+    </app-modal-body>
+    <!-- Modal footer -->
+    <app-modal-footer>
+      <button
+        (click)="closeUploadFileModal()"
+        class="text-p-md font-semibold bg-neutral-10 text-primary-hover border border-primary-hover rounded-full px-4 py-3 hover:bg-primary-bg-2 transition-all"
+        type="button"
+      >
+        Cancel
+      </button>
+      <button
+        (click)="uploadFile()"
+        class="text-p-md font-semibold text-neutral-10 border border-primary-hover rounded-full px-4 py-3 transition-all"
+        type="button"
+        [disabled]="formDocument.invalid"
+        [class]="
+          formDocument.invalid ?
+            'bg-slate-300 pointer-events-none' : 
+            'bg-primary-hover hover:bg-blue-800'
+        " 
+      >
+        Submit
+      </button>
+    </app-modal-footer>
+  </app-modal>
+}

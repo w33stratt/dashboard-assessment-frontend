@@ -1,0 +1,48 @@
+<div>
+  @if (isShowTitle) {
+    <div class="relative w-full flex items-center justify-center py-8">
+      <div class="absolute inset-0 flex items-center">
+        <div class="w-1/2 border-t border-t-primary-border"></div>
+      </div>
+      <div class="relative z-10 bg-primary-bg-2 px-4 text-neutral-100">Document Uploaded</div>
+      <div class="absolute inset-0 flex items-center justify-end">
+        <div class="w-1/2 border-t border-t-primary-border"></div>
+      </div>
+    </div>
+  }
+  @if (documentName) {
+    <div class="border border-primary-border rounded-[40px] p-4 bg-white">
+      <div class="flex gap-4 justify-between items-center">
+        <img
+          class="w-10 h-10 rounded-full"
+          src="../../../../assets/images/default.jpeg"
+          alt="Profile Picture"
+        />
+        <div class="flex-col">
+          <h1 class="text-[#9E9E9E] text-sm font-semibold">Document Name</h1>
+          <p class="text-black font-semibold text-sm">
+            {{ documentName }}
+          </p>
+        </div>
+        <span class="w-2 h-2 bg-primary-border rounded-full"></span>
+        <div class="flex-col">
+          <h1 class="text-[#9E9E9E] text-sm font-semibold">Upload Document Date</h1>
+          <p class="text-black font-semibold text-sm">{{ uploadDate | date: 'dd/MM/yyyy' }}</p>
+        </div>
+        <span class="w-2 h-2 bg-primary-border rounded-full"></span>
+        <div class="flex-col">
+          <h1 class="text-[#9E9E9E] text-sm font-semibold">Upload by</h1>
+          <p class="text-black font-semibold text-sm">{{ uploadBy }}</p>
+        </div>
+        <span class="w-2 h-2 bg-primary-border rounded-full"></span>
+        <button class="w-10 h-10 rounded-[40px] bg-primary-hover hover:bg-primary-main">
+          <a [href]="BASE_API_URL + '/v1/document/get/' + profilePictureUrl" target="_blank" rel="noopener noreferrer">
+            <fa-icon [icon]="faEye" class="text-xs text-white"></fa-icon>
+          </a>
+        </button>
+      </div>
+    </div>
+  } @else {
+    <div class="text-center">No data has been uploaded</div>
+  }
+</div>

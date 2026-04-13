@@ -1,0 +1,23 @@
+<button
+  [class]="isFull ? 'w-full' : 'w-max'"
+  [ngClass]="{
+    'btn-danger-not-active': type == 'danger-not-active',
+    'btn-primary': type == 'primary',
+    'btn-primary-underline': type == 'primary-underline',
+    'btn-primary-hover': type == 'primary-hover',
+    'btn-primary-full': type == 'primary-full',
+    'btn-primary-not-active': type == 'primary-not-active',
+    'btn-danger': type == 'danger',
+    'btn-secondary': type == 'secondary',
+    'btn-success': type == 'success',
+    'btn-info': type == 'info',
+    'btn-action-danger': type == 'action-danger',
+    'btn-action-success': type == 'action-success',
+    'btn-action-primary': type == 'action-primary',    
+  }"
+  type="button"
+  [disabled]="isDisabled"
+>
+  {{ label }}
+  <ng-content></ng-content>
+</button>

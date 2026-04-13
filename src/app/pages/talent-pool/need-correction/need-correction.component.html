@@ -1,0 +1,375 @@
+<div class="flex flex-col gap-4">
+  <app-headerbar></app-headerbar>
+
+  <div
+    class="p-4 border border-primary-border rounded-[40px] bg-neutral-10 flex flex-col gap-6"
+  >
+    <div class="flex flex-col gap-4">
+      <div class="flex justify-between items-center">
+        <div class="font-semibold">Filter</div>
+        <app-button
+          [label]="isFilterActive ? 'Hide Filter' : 'Show Filter'"
+          type="primary"
+          (click)="toggleFilter()"
+        >
+          <fa-icon
+            [icon]="isFilterActive ? faEyeSlash : faEye"
+            class="text-xs"
+          ></fa-icon>
+        </app-button>
+      </div>
+      <hr class="w-full border-t border-t-primary-border" />
+      @if (isFilterActive) {
+      <div class="flex gap-6 items-center">
+        <div class="flex flex-col gap-3 w-full">
+          <div class="grid grid-cols-4 gap-3">
+            <div class="w-full">
+              <app-input-select
+                label="Dinas"
+                [data]="dinasData"
+                [abstractControl]="formFilter.controls['dinas']"
+              />
+            </div>
+            <div class="w-full">
+              <app-input-select
+                label="Bidang"
+                [data]="unitData"
+                [abstractControl]="formFilter.controls['unit']"
+              />
+            </div>
+            <div class="w-full">
+              <app-input-text
+                placeholder="Please fill this"
+                label="Jabatan Saat Ini"
+                [abstractControl]="formFilter.controls['currentJabatan']"
+              />
+            </div>
+            <div class="w-full">
+              <app-input-select
+                label="Jenis Jabatan Yang Dituju"
+                [data]="jenisJabatanData"
+                [abstractControl]="formJenisJabatan"
+              />
+            </div>
+          </div>
+          <div class="grid grid-cols-4 gap-3">
+            <div class="w-full">
+              <app-input-select
+                label="Jabatan Yang Dituju"
+                [data]="masterDataJabatan"
+                [abstractControl]="formFilter.controls['jabatanDituju']"
+              />
+            </div>
+            <div class="w-full">
+              <app-input-select
+                label="Nama Assessor 1"
+                [data]="assessorData"
+                [abstractControl]="formFilter.controls['assessorOneName']"
+              />
+            </div>
+            <div class="w-full">
+              <app-input-select
+                label="Nama Assessor 2"
+                [data]="assessorData"
+                [abstractControl]="formFilter.controls['assessorTwoName']"
+              />
+            </div>
+            <div class="w-full">
+              <app-input-select
+                label="Nama Assessor QC"
+                [data]="assessorQCData"
+                [abstractControl]="formFilter.controls['assessorQcName']"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-col gap-3">
+          <app-button (click)="onResetFilter()" label="Reset Filter" type="danger" />
+          <app-button (click)="onConfirmFilter()" label="Confirm Filter" type="primary-full" />
+        </div>
+      </div>
+      }
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full">
+        <thead>
+          <tr
+            class="text-center border border-b-2 border-x-white border-t-white border-b-primary-hover text-p-md tracking-[0.5px] table-auto"
+          >
+            <th scope="col" nowrap="nowrap" class="px-4 py-2 w-0">No.</th>
+            <th scope="col" nowrap="nowrap" class="px-4 py-2">
+              Tanggal Assessment
+              <span class="ml-1">
+                <fa-icon  
+                  (click)="onSorting('assessmentDate', 'desc')" 
+                  [class]="fieldNameActive === 'assessmentDate-desc' ? 'text-primary-hover' : 'text-gray-800'"
+                  [icon]="faChevronUp" 
+                  class="hover:text-primary-hover cursor-pointer text-xs"
+                >
+                </fa-icon>
+                <fa-icon 
+                  (click)="onSorting('assessmentDate', 'asc')" 
+                  [class]="fieldNameActive === 'assessmentDate-asc' ? 'text-primary-hover' : 'text-gray-800'"
+                  [icon]="faChevronDown" 
+                  class="hover:text-primary-hover cursor-pointer text-xs"
+                >
+                </fa-icon>
+              </span>
+            </th>
+            <th scope="col" nowrap="nowrap" class="px-4 py-2">
+              Dinas
+              <span class="ml-1">
+                <fa-icon  
+                  (click)="onSorting('dinas', 'desc')" 
+                  [class]="fieldNameActive === 'dinas-desc' ? 'text-primary-hover' : 'text-gray-800'"
+                  [icon]="faChevronUp" 
+                  class="hover:text-primary-hover cursor-pointer text-xs"
+                >
+                </fa-icon>
+                <fa-icon 
+                  (click)="onSorting('dinas', 'asc')" 
+                  [class]="fieldNameActive === 'dinas-asc' ? 'text-primary-hover' : 'text-gray-800'"
+                  [icon]="faChevronDown" 
+                  class="hover:text-primary-hover cursor-pointer text-xs"
+                >
+                </fa-icon>
+              </span>
+            </th>
+            <th scope="col" nowrap="nowrap" class="px-4 py-2">
+              Unit
+              <span class="ml-1">
+                <fa-icon  
+                  (click)="onSorting('unit', 'desc')" 
+                  [class]="fieldNameActive === 'unit-desc' ? 'text-primary-hover' : 'text-gray-800'"
+                  [icon]="faChevronUp" 
+                  class="hover:text-primary-hover cursor-pointer text-xs"
+                >
+                </fa-icon>
+                <fa-icon 
+                  (click)="onSorting('unit', 'asc')" 
+                  [class]="fieldNameActive === 'unit-asc' ? 'text-primary-hover' : 'text-gray-800'"
+                  [icon]="faChevronDown" 
+                  class="hover:text-primary-hover cursor-pointer text-xs"
+                >
+                </fa-icon>
+              </span>
+            </th>
+            <th scope="col" nowrap="nowrap" class="px-4 py-2">
+              Nopeg
+              <span class="ml-1">
+                <fa-icon  
+                  (click)="onSorting('personnelNumber', 'desc')" 
+                  [class]="fieldNameActive === 'personnelNumber-desc' ? 'text-primary-hover' : 'text-gray-800'"
+                  [icon]="faChevronUp" 
+                  class="hover:text-primary-hover cursor-pointer text-xs"
+                >
+                </fa-icon>
+                <fa-icon 
+                  (click)="onSorting('personnelNumber', 'asc')" 
+                  [class]="fieldNameActive === 'personnelNumber-asc' ? 'text-primary-hover' : 'text-gray-800'"
+                  [icon]="faChevronDown" 
+                  class="hover:text-primary-hover cursor-pointer text-xs"
+                >
+                </fa-icon>
+              </span>
+            </th>
+            <th scope="col" nowrap="nowrap" class="px-4 py-2">
+              Nama Pegawai
+              <span class="ml-1">
+                <fa-icon  
+                  (click)="onSorting('personnelName', 'desc')" 
+                  [class]="fieldNameActive === 'personnelName-desc' ? 'text-primary-hover' : 'text-gray-800'"
+                  [icon]="faChevronUp" 
+                  class="hover:text-primary-hover cursor-pointer text-xs"
+                >
+                </fa-icon>
+                <fa-icon 
+                  (click)="onSorting('personnelName', 'asc')" 
+                  [class]="fieldNameActive === 'personnelName-asc' ? 'text-primary-hover' : 'text-gray-800'"
+                  [icon]="faChevronDown" 
+                  class="hover:text-primary-hover cursor-pointer text-xs"
+                >
+                </fa-icon>
+              </span>
+            </th>
+            <th scope="col" nowrap="nowrap" class="px-4 py-2">
+              Jabatan Saat Ini
+              <span class="ml-1">
+                <fa-icon  
+                  (click)="onSorting('currentJabatan', 'desc')" 
+                  [class]="fieldNameActive === 'currentJabatan-desc' ? 'text-primary-hover' : 'text-gray-800'"
+                  [icon]="faChevronUp" 
+                  class="hover:text-primary-hover cursor-pointer text-xs"
+                >
+                </fa-icon>
+                <fa-icon 
+                  (click)="onSorting('currentJabatan', 'asc')" 
+                  [class]="fieldNameActive === 'currentJabatan-asc' ? 'text-primary-hover' : 'text-gray-800'"
+                  [icon]="faChevronDown" 
+                  class="hover:text-primary-hover cursor-pointer text-xs"
+                >
+                </fa-icon>
+              </span>
+            </th>
+            <th scope="col" nowrap="nowrap" class="px-4 py-2">
+              Jabatan Yang Dituju
+              <span class="ml-1">
+                <fa-icon  
+                  (click)="onSorting('jabatanDituju', 'desc')" 
+                  [class]="fieldNameActive === 'jabatanDituju-desc' ? 'text-primary-hover' : 'text-gray-800'"
+                  [icon]="faChevronUp" 
+                  class="hover:text-primary-hover cursor-pointer text-xs"
+                >
+                </fa-icon>
+                <fa-icon 
+                  (click)="onSorting('jabatanDituju', 'asc')" 
+                  [class]="fieldNameActive === 'jabatanDituju-asc' ? 'text-primary-hover' : 'text-gray-800'"
+                  [icon]="faChevronDown" 
+                  class="hover:text-primary-hover cursor-pointer text-xs"
+                >
+                </fa-icon>
+              </span>
+            </th>
+            <th scope="col" nowrap="nowrap" class="px-4 py-2">
+              Nama Assessor 1
+              <span class="ml-1">
+                <fa-icon  
+                  (click)="onSorting('assessorOneName', 'desc')" 
+                  [class]="fieldNameActive === 'assessorOneName-desc' ? 'text-primary-hover' : 'text-gray-800'"
+                  [icon]="faChevronUp" 
+                  class="hover:text-primary-hover cursor-pointer text-xs"
+                >
+                </fa-icon>
+                <fa-icon 
+                  (click)="onSorting('assessorOneName', 'asc')" 
+                  [class]="fieldNameActive === 'assessorOneName-asc' ? 'text-primary-hover' : 'text-gray-800'"
+                  [icon]="faChevronDown" 
+                  class="hover:text-primary-hover cursor-pointer text-xs"
+                >
+                </fa-icon>
+              </span>
+            </th>
+            <th scope="col" nowrap="nowrap" class="px-4 py-2">
+              Nama Assessor 2
+              <span class="ml-1">
+                <fa-icon  
+                  (click)="onSorting('assessorTwoName', 'desc')" 
+                  [class]="fieldNameActive === 'assessorTwoName-desc' ? 'text-primary-hover' : 'text-gray-800'"
+                  [icon]="faChevronUp" 
+                  class="hover:text-primary-hover cursor-pointer text-xs"
+                >
+                </fa-icon>
+                <fa-icon 
+                  (click)="onSorting('assessorTwoName', 'asc')" 
+                  [class]="fieldNameActive === 'assessorTwoName-asc' ? 'text-primary-hover' : 'text-gray-800'"
+                  [icon]="faChevronDown" 
+                  class="hover:text-primary-hover cursor-pointer text-xs"
+                >
+                </fa-icon>
+              </span>
+            </th>
+            <th scope="col" nowrap="nowrap" class="px-4 py-2">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <ng-container *ngIf="loading$ | async; else showData">
+            <tr>
+              <td colspan="10">
+                <app-loading-spinner [loading]="true"></app-loading-spinner>
+              </td>
+            </tr>
+          </ng-container>
+          <ng-template #showData>
+            <ng-container *ngIf="assessmentData$ | async as assessmentData">
+              <ng-container *ngIf="assessmentData.length > 0; else noData">
+                <ng-container *ngIf="assessmentInfo$ | async as assessmentInfo">
+                  @for (assessmentItem of assessmentData; track assessmentItem.id; let i = $index) {
+                    <tr class="text-center border border-x-white border-t-white border-b-1 border-b-primary-border text-p-md tracking-[0.5px]">
+                      <td class="p-4">{{ assessmentInfo.perPage * (assessmentInfo.currentPage - 1) + i + 1 }}</td>
+                      <td class="px-4">{{ assessmentItem.assessmentDate | date: 'dd/MM/yyyy' }}</td>
+                      <td class="px-4">{{ assessmentItem.dinas }}</td>
+                      <td class="px-4">{{ assessmentItem.unit }}</td>
+                      <td class="px-4">{{ assessmentItem.personnelNumber }}</td>
+                      <td class="px-4">{{ assessmentItem.personnelName }}</td>
+                      <td class="px-4">{{ assessmentItem.currentJabatan }}</td>
+                      <td class="px-4">{{ assessmentItem.jabatan.jabatan }}</td>
+                      <td class="px-4">{{ assessmentItem.assessorOneName }}</td>
+                      <td class="px-4">{{ assessmentItem.assessorTwoName }}</td>
+                      <td class="px-4">
+                        <div class="flex gap-1 justify-center">
+                          @if (role !== 'ASSESSOR') {
+                            <app-button type="action-primary" (click)="toggleCollapse(i, assessmentItem.id)" class="rounded-full" [class]="expandRowIndex === i ? 'bg-primary-hover hover:bg-red-400' : ''">
+                              <fa-icon
+                                [class]="expandRowIndex === i ? 'text-white' : ''"
+                                [icon]="
+                                  expandRowIndex === i ? faChevronUp : faChevronDown
+                                "
+                              >
+                              </fa-icon>
+                            </app-button>
+                          }
+                          <app-button type="action-primary">
+                            <fa-icon [icon]="role !== 'ADMIN' ? faPencil : faEye" (click)="detailCorrection(assessmentItem.id)"></fa-icon>
+                          </app-button>
+                        </div>
+                      </td>
+                    </tr>
+                    @if (expandRowIndex === i) {
+                      <tr class="w-full bg-primary-bg-2 text-center border border-b-2 border-x-white border-t-white border-b-primary-hover text-p-md tracking-[0.5px] table-auto">
+                        <td colspan="1" class="p-2">No.</td>
+                        <td colspan="5" class="p-2">Nama Assessor QC</td>
+                        <td colspan="5" class="p-2">Aspect</td>
+                      </tr>
+                      @for (assessorItem of assessmentItem.assessor_qc; track assessorItem.id; let j = $index) {
+                        <tr class="w-full bg-primary-bg-2 text-center border border-x-white border-t-white border-b-1 border-b-primary-border text-p-md tracking-[0.5px]">
+                          <td colspan="1" class="p-4">{{ j + 1 }}</td>
+                          <td colspan="5" class="px-4">{{ assessorItem.assessorName }}</td>
+                          <td colspan="5">
+                            <div class="flex justify-center gap-2">
+                              <span
+                                class="border border-primary-border p-2 rounded-full flex items-center w-fit gap-1"
+                              >
+                                <input type="checkbox" [checked]="assessorItem.aspect.includes('Kompetensi')" class="cursor-pointer pr-2" disabled />
+                                  Kompetensi
+                              </span>
+                              <span
+                                class="border border-primary-border p-2 rounded-full flex items-center w-fit gap-1"
+                              >
+                                <input type="checkbox" [checked]="assessorItem.aspect.includes('Psikologi')" class="cursor-pointer pr-2" disabled />
+                                  Psikologi
+                              </span>
+                            </div>
+                          </td>
+                        </tr>
+                      }
+                    }
+                  }
+                </ng-container>
+              </ng-container>
+            </ng-container>
+            <ng-template #noData>
+              <tr>
+                <td
+                  class="min-w-full text-center py-3 text-gray-500"
+                  colspan="14"
+                >
+                  <fa-icon [icon]="faSadTear"></fa-icon>
+                  Sorry, data is empty.
+                </td>
+              </tr>
+            </ng-template>
+          </ng-template>
+        </tbody>
+      </table>
+    </div>
+    <ng-container *ngIf="assessmentInfo$ | async as assessmentInfo">
+      @if (assessmentInfo.totalItems > 0) {
+        <app-pagination
+          [meta]="assessmentInfo"
+          (getDataEvent)="fetchAssessmentData($event)"
+        >
+        </app-pagination>
+      }
+    </ng-container>
+  </div>
+</div>

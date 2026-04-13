@@ -1,0 +1,18 @@
+<!-- Modal -->
+<div
+  class="fixed top-0 left-0 right-0 z-50 w-full p-4 bg-blur overflow-x-hidden overflow-y-auto md:inset-0 h-[calc(100%-1rem)] md:h-full bg-gray-800 bg-opacity-30 justify-center items-center flex"
+>
+  <div class="relative w-full max-w-3xl max-h-full">
+    <div
+      class="relative bg-neutral-10 border border-primary-border rounded-3xl shadow"
+    >
+      <h6 class="text-center mt-6">{{ title }}</h6>
+      @if (isCloseIconActive) {
+        <div class="absolute right-6 top-6">
+          <fa-icon [icon]="faXmark" (click)="closeModal()" class="cursor-pointer hover:text-red-700"></fa-icon>
+        </div>
+      }
+      <ng-content></ng-content>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,18 @@
+<div class="flex flex-col gap-1 rounded-full">
+  <label [for]="id" class="flex flex-row items-center gap-0.5 text-p-md text-neutral-100">
+    {{ label }}
+    @if (isRequired) {
+    <span class="text-tertiary-tx-red text-p-md">*</span>
+    }
+  </label>
+  <div class="relative w-full">
+    <ng-select [formControl]="control" [readonly]="isDisabled">
+      <ng-option value="" disabled>Please select one</ng-option>
+      @for (item of data; track item.key) {
+      <ng-option [value]="item.key">
+        {{ item.value }}
+      </ng-option>
+      }
+    </ng-select>
+  </div>
+</div>

@@ -1,0 +1,39 @@
+.btn-primary {
+  @apply text-p-md justify-center font-semibold bg-neutral-10 text-primary-hover border border-primary-hover rounded-full px-4 py-3 flex flex-row gap-2 items-center hover:bg-primary-bg-2 transition-all;
+}
+.btn-primary-underline {
+  @apply text-p-md justify-center font-semibold text-primary-hover underline rounded-full px-4 py-3 flex flex-row gap-2 items-center transition-all;
+}
+.btn-primary-full {
+  @apply text-p-md justify-center font-semibold bg-primary-hover text-neutral-10 border border-primary-hover rounded-full px-4 py-3 hover:bg-blue-800 transition-all;
+}
+.btn-danger-not-active {
+  @apply text-p-md justify-center font-semibold text-tertiary-tx-red border border-tertiary-tx-red rounded-xl p-2 flex flex-row gap-1 items-center;
+}
+.btn-primary-not-active {
+  @apply text-p-md justify-center font-semibold text-primary-hover border border-primary-hover rounded-xl p-2 flex flex-row gap-1 items-center;
+}
+.btn-primary-hover {
+  @apply text-p-md justify-center font-semibold text-neutral-10 hover:text-neutral-30 border border-neutral-10 rounded-full p-2 flex flex-row gap-1 items-center;
+}
+.btn-danger {
+  @apply text-p-md justify-center font-semibold bg-neutral-10  text-tertiary-tx-red border border-tertiary-tx-red rounded-full px-4 py-3 hover:bg-red-100 transition-all;
+}
+.btn-secondary {
+  @apply text-p-md justify-center font-semibold  text-neutral-10 border bg-neutral-60 rounded-xl p-2 flex flex-row gap-1 items-center;
+}
+.btn-success {
+  @apply text-p-md justify-center font-semibold  text-neutral-10 border bg-tertiary-tx-green rounded-xl p-2 flex flex-row gap-1 items-center;
+}
+.btn-info {
+  @apply text-p-md justify-center font-semibold  text-neutral-10 border bg-tertiary-tx-tosca rounded-xl p-2 flex flex-row gap-1 items-center;
+}
+.btn-action-danger {
+  @apply text-p-md justify-center tracking-[0.5px] border-solid border-2 border-tertiary-bg-red text-tertiary-tx-red text-center hover:bg-red-100 rounded-full w-[26px] h-[26px] flex  items-center transition-all;
+}
+.btn-action-success {
+  @apply text-p-md justify-center tracking-[0.5px] border-solid border-2 border-tertiary-bg-green text-tertiary-tx-green hover:bg-green-100 text-center rounded-full w-[26px] h-[26px] flex  items-center;
+}
+.btn-action-primary {
+  @apply text-p-md justify-center tracking-[0.5px] border-solid border-2 border-primary-border text-primary-hover hover:bg-blue-100 text-center rounded-full w-[26px] h-[26px] flex  items-center;
+}

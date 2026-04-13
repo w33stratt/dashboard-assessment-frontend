@@ -1,0 +1,393 @@
+<div class="flex flex-col gap-4">
+  <app-headerbar></app-headerbar>
+
+  <div class="p-4 border border-primary-border rounded-[40px] bg-neutral-10 flex flex-col gap-6">
+    <div class="flex flex-col gap-4">
+      <div class="flex justify-between items-center">
+        <div class="font-semibold">Filter</div>
+        <app-button [label]="isFilterActive ? 'Hide Filter' : 'Show Filter'" type="primary" (click)="toggleFilter()">
+          <fa-icon [icon]="isFilterActive ? faEyeSlash : faEye" class="text-xs"></fa-icon>
+        </app-button>
+      </div>
+      <hr class="w-full border-t border-t-primary-border" />
+      @if (isFilterActive) {
+      <div class="flex gap-6 items-center">
+        <div class="flex flex-col gap-3 w-full">
+          <div class="grid grid-cols-3 gap-3">
+            <div class="w-full">
+              <app-input-text placeholder="Please fill this" label="Nama Pegawai"
+                [abstractControl]="formFilter.controls['personnelName']" />
+            </div>
+            <div class="w-full">
+              <app-input-text placeholder="Please fill this" label="Nopeg"
+                [abstractControl]="formFilter.controls['personnelNumber']" />
+            </div>
+            <div class="w-full">
+              <app-input-select label="Jabatan Yang Dituju" [data]="masterDataJabatan"
+                [abstractControl]="formFilter.controls['jabatanDituju']" />
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-3">
+            <div class="w-full">
+              <app-input-select label="Dinas" [data]="dinasData" [abstractControl]="formFilter.controls['dinas']"
+                [isDisabled]="role === 'MANAGER' || role === 'SM' || role === 'PDCA' || role === 'VP'" />
+            </div>
+            <div class="w-full">
+              <app-input-select [label]="role === 'MANAGER' ? 'Unit' : 'Bidang'" [data]="unitData"
+                [abstractControl]="formFilter.controls['unit']" [isDisabled]="role === 'MANAGER' || role === 'SM'" />
+            </div>
+            <div class="w-full">
+              <app-input-select label="Rekomendasi Akhir" [data]="finalRecommendationData"
+                [abstractControl]="formFilter.controls['finalRecommendation']" />
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-col gap-3">
+          <app-button (click)="onResetFilter()" label="Reset Filter" type="danger" />
+          <app-button (click)="onConfirmFilter()" label="Confirm Filter" type="primary-full" />
+        </div>
+      </div>
+      }
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full">
+        <thead>
+          <tr
+            class="text-center border border-b-2 border-x-white border-t-white border-b-primary-hover text-p-md tracking-[0.5px]">
+            <th scope="col" nowrap="nowrap" class="px-4 py-2 w-0">No.</th>
+            <th scope="col" nowrap="nowrap" class="px-4 py-2">
+              Dinas
+              <span class="ml-1">
+                <fa-icon (click)="onSorting('dinas', 'desc')"
+                  [class]="fieldNameActive === 'dinas-desc' ? 'text-primary-hover' : 'text-gray-800'"
+                  [icon]="faChevronUp" class="hover:text-primary-hover cursor-pointer text-xs">
+                </fa-icon>
+                <fa-icon (click)="onSorting('dinas', 'asc')"
+                  [class]="fieldNameActive === 'dinas-asc' ? 'text-primary-hover' : 'text-gray-800'"
+                  [icon]="faChevronDown" class="hover:text-primary-hover cursor-pointer text-xs">
+                </fa-icon>
+              </span>
+            </th>
+            <th scope="col" nowrap="nowrap" class="px-4 py-2">
+              Unit
+              <span class="ml-1">
+                <fa-icon (click)="onSorting('unit', 'desc')"
+                  [class]="fieldNameActive === 'unit-desc' ? 'text-primary-hover' : 'text-gray-800'"
+                  [icon]="faChevronUp" class="hover:text-primary-hover cursor-pointer text-xs">
+                </fa-icon>
+                <fa-icon (click)="onSorting('unit', 'asc')"
+                  [class]="fieldNameActive === 'unit-asc' ? 'text-primary-hover' : 'text-gray-800'"
+                  [icon]="faChevronDown" class="hover:text-primary-hover cursor-pointer text-xs">
+                </fa-icon>
+              </span>
+            </th>
+            <th scope="col" nowrap="nowrap" class="px-4 py-2">
+              Nopeg
+              <span class="ml-1">
+                <fa-icon (click)="onSorting('personnelNumber', 'desc')"
+                  [class]="fieldNameActive === 'personnelNumber-desc' ? 'text-primary-hover' : 'text-gray-800'"
+                  [icon]="faChevronUp" class="hover:text-primary-hover cursor-pointer text-xs">
+                </fa-icon>
+                <fa-icon (click)="onSorting('personnelNumber', 'asc')"
+                  [class]="fieldNameActive === 'personnelNumber-asc' ? 'text-primary-hover' : 'text-gray-800'"
+                  [icon]="faChevronDown" class="hover:text-primary-hover cursor-pointer text-xs">
+                </fa-icon>
+              </span>
+            </th>
+            <th scope="col" nowrap="nowrap" class="px-4 py-2">
+              Nama Pegawai
+              <span class="ml-1">
+                <fa-icon (click)="onSorting('personnelName', 'desc')"
+                  [class]="fieldNameActive === 'personnelName-desc' ? 'text-primary-hover' : 'text-gray-800'"
+                  [icon]="faChevronUp" class="hover:text-primary-hover cursor-pointer text-xs">
+                </fa-icon>
+                <fa-icon (click)="onSorting('personnelName', 'asc')"
+                  [class]="fieldNameActive === 'personnelName-asc' ? 'text-primary-hover' : 'text-gray-800'"
+                  [icon]="faChevronDown" class="hover:text-primary-hover cursor-pointer text-xs">
+                </fa-icon>
+              </span>
+            </th>
+            <th scope="col" nowrap="nowrap" class="px-4 py-2">
+              Jabatan Saat Ini
+              <span class="ml-1">
+                <fa-icon (click)="onSorting('currentJabatan', 'desc')"
+                  [class]="fieldNameActive === 'currentJabatan-desc' ? 'text-primary-hover' : 'text-gray-800'"
+                  [icon]="faChevronUp" class="hover:text-primary-hover cursor-pointer text-xs">
+                </fa-icon>
+                <fa-icon (click)="onSorting('currentJabatan', 'asc')"
+                  [class]="fieldNameActive === 'currentJabatan-asc' ? 'text-primary-hover' : 'text-gray-800'"
+                  [icon]="faChevronDown" class="hover:text-primary-hover cursor-pointer text-xs">
+                </fa-icon>
+              </span>
+            </th>
+            <th scope="col" nowrap="nowrap" class="px-4 py-2">
+              Jabatan Yang Dituju
+              <span class="ml-1">
+                <fa-icon (click)="onSorting('jabatanDituju', 'desc')"
+                  [class]="fieldNameActive === 'jabatanDituju-desc' ? 'text-primary-hover' : 'text-gray-800'"
+                  [icon]="faChevronUp" class="hover:text-primary-hover cursor-pointer text-xs">
+                </fa-icon>
+                <fa-icon (click)="onSorting('jabatanDituju', 'asc')"
+                  [class]="fieldNameActive === 'jabatanDituju-asc' ? 'text-primary-hover' : 'text-gray-800'"
+                  [icon]="faChevronDown" class="hover:text-primary-hover cursor-pointer text-xs">
+                </fa-icon>
+              </span>
+            </th>
+            <th scope="col" nowrap="nowrap" class="px-4 py-2">
+              Tanggal Assessment
+              <span class="ml-1">
+                <fa-icon (click)="onSorting('assessmentDate', 'desc')"
+                  [class]="fieldNameActive === 'assessmentDate-desc' ? 'text-primary-hover' : 'text-gray-800'"
+                  [icon]="faChevronUp" class="hover:text-primary-hover cursor-pointer text-xs">
+                </fa-icon>
+                <fa-icon (click)="onSorting('assessmentDate', 'asc')"
+                  [class]="fieldNameActive === 'assessmentDate-asc' ? 'text-primary-hover' : 'text-gray-800'"
+                  [icon]="faChevronDown" class="hover:text-primary-hover cursor-pointer text-xs">
+                </fa-icon>
+              </span>
+            </th>
+            <th scope="col" nowrap="nowrap" class="px-4 py-2">
+              Masa Berlaku Assessment
+              <span class="ml-1">
+                <fa-icon (click)="onSorting('assessmentExpired', 'desc')"
+                  [class]="fieldNameActive === 'assessmentExpired-desc' ? 'text-primary-hover' : 'text-gray-800'"
+                  [icon]="faChevronUp" class="hover:text-primary-hover cursor-pointer text-xs">
+                </fa-icon>
+                <fa-icon (click)="onSorting('assessmentExpired', 'asc')"
+                  [class]="fieldNameActive === 'assessmentExpired-asc' ? 'text-primary-hover' : 'text-gray-800'"
+                  [icon]="faChevronDown" class="hover:text-primary-hover cursor-pointer text-xs">
+                </fa-icon>
+              </span>
+            </th>
+            <th scope="col" nowrap="nowrap" class="px-4 py-2">
+              Rekomendasi Akhir
+              <span class="ml-1">
+                <fa-icon (click)="onSorting('finalRecommendation', 'desc')"
+                  [class]="fieldNameActive === 'finalRecommendation-desc' ? 'text-primary-hover' : 'text-gray-800'"
+                  [icon]="faChevronUp" class="hover:text-primary-hover cursor-pointer text-xs">
+                </fa-icon>
+                <fa-icon (click)="onSorting('finalRecommendation', 'asc')"
+                  [class]="fieldNameActive === 'finalRecommendation-asc' ? 'text-primary-hover' : 'text-gray-800'"
+                  [icon]="faChevronDown" class="hover:text-primary-hover cursor-pointer text-xs">
+                </fa-icon>
+              </span>
+            </th>
+            <th scope="col" nowrap="nowrap" class="px-4 py-2">
+              Action
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <ng-container *ngIf="loading$ | async; else showData">
+            <tr>
+              <td colspan="10">
+                <app-loading-spinner [loading]="true"></app-loading-spinner>
+              </td>
+            </tr>
+          </ng-container>
+          <ng-template #showData>
+            <ng-container *ngIf="assessmentData$ | async as assessmentData">
+              <ng-container *ngIf="assessmentData.length > 0; else noData">
+                <ng-container *ngIf="assessmentInfo$ | async as assessmentInfo">
+                  @for (assessmentItem of assessmentData; track assessmentItem.id; let i = $index) {
+                  <tr
+                    class="text-center border border-x-white border-t-white border-b-1 border-b-primary-border text-p-md tracking-[0.5px]">
+                    <td class="p-4">{{ assessmentInfo.perPage * (assessmentInfo.currentPage - 1) + i + 1 }}</td>
+                    <td class="px-4">{{ assessmentItem.dinas }}</td>
+                    <td class="px-4">{{ assessmentItem.unit }}</td>
+                    <td class="px-4">{{ assessmentItem.personnelNumber }}</td>
+                    <td class="px-4">{{ assessmentItem.personnelName }}</td>
+                    <td class="px-4">{{ assessmentItem.currentJabatan }}</td>
+                    <td class="px-4">{{ assessmentItem.jabatan.jabatan }}</td>
+                    <td class="px-4">{{ assessmentItem.assessmentDate | date: 'dd/MM/yyyy' }}</td>
+                    <td class="px-4">
+                      <div class="text-p-sm tracking-[0.5px] w-max mx-auto px-2" [ngClass]="{
+                            'border border-tertiary-tx-green text-tertiary-tx-green rounded-full bg-tertiary-bg-green': assessmentItem.validUntil
+                          }">
+                        {{ assessmentItem.validUntil ? (assessmentItem.validUntil | getTimeRemaining) : '-' }}
+                      </div>
+                    </td>
+                    <td class="px-4">
+                      @if (assessmentItem.finalRecommendation) {
+                      <div class="text-p-sm tracking-[0.5px] rounded-full border w-fit mx-auto px-2" [ngClass]="{
+                              'text-tertiary-tx-blue border-tertiary-tx-blue bg-tertiary-bg-blue': assessmentItem.finalRecommendation === 'Disarankan',
+                              'text-tertiary-tx-yellow border-tertiary-tx-yellow bg-tertiary-bg-yellow': assessmentItem.finalRecommendation === 'Dipertimbangkan',
+                              'text-tertiary-tx-red border-tertiary-tx-red bg-tertiary-bg-red': assessmentItem.finalRecommendation === 'Tidak Disarankan',
+                            }">
+                        {{ assessmentItem.finalRecommendation }}
+                      </div>
+                      }
+                      @else {
+                      -
+                      }
+                    </td>
+                    <td>
+                      <div class="flex gap-1 justify-center">
+                        <app-button type="action-primary" (click)="toggleRowExtend(i, assessmentItem.id)"
+                          class="rounded-full"
+                          [class]="expandRowIndex === i ? 'bg-primary-hover hover:bg-red-400' : ''">
+                          <fa-icon [class]="expandRowIndex === i ? 'text-white' : ''" [icon]="
+                                expandRowIndex === i ? faChevronUp : faChevronDown
+                              ">
+                          </fa-icon>
+                        </app-button>
+                        <app-button type="action-primary">
+                          <fa-icon [icon]="faEye" (click)="detailReport(assessmentItem.id)"></fa-icon>
+                        </app-button>
+                      </div>
+                    </td>
+                  </tr>
+                  @if (expandRowIndex === i) {
+                  <tr>
+                    <td colspan="11" class="pb-4 bg-primary-bg-2">
+                      @if (role === 'ADMIN' || role === 'PDCA' || role === 'HCBP' || role === 'VP') {
+                      @for (aspectForm of aspects.controls; track aspectForm; let i = $index) {
+                      <div class="flex flex-col gap-4 relative px-4"
+                        [class]="isCollapseActive[i] ? 'pb-4 pt-20' : 'pt-[84px]'">
+                        <div class="absolute top-0 right-0 left-0 p-4 flex justify-between items-center">
+                          <div class="flex gap-3 text-neutral-10 items-center">
+                            <div>
+                              <div class="text-xs text-neutral-60">Aspek</div>
+                              <div class="text-sm text-black">{{ aspectForm.value.aspect }}</div>
+                            </div>
+                            <span class="w-2 h-2 bg-primary-border rounded-full"></span>
+                            <div>
+                              <div class="text-xs text-neutral-60">Total Score (%)</div>
+                              <div class="text-sm text-black">{{ percentagePerAspect[i] }}</div>
+                            </div>
+                            <span class="w-2 h-2 bg-primary-border rounded-full"></span>
+                            <div>
+                              <div class="text-xs text-neutral-60">Rekomendasi</div>
+                              <div
+                                class="text-p-sm tracking-[0.5px] border border-tertiary-br-blue text-tertiary-tx-blue rounded-full bg-tertiary-bg-blue w-fit mx-auto px-2">
+                                {{ percentagePerAspect[i] | recommendation: aspectForm.value.aspect }}
+                              </div>
+                            </div>
+                          </div>
+                          <div>
+                            <app-button label="Collapse Aspek" type="primary" (click)="toggleCollapse(i)">
+                              <fa-icon [icon]="isCollapseActive[i] ? faEyeSlash : faEye" class="text-xs"></fa-icon>
+                            </app-button>
+                          </div>
+                        </div>
+                        <hr class="w-full border-t border-t-primary-border" />
+                        @if (isCollapseActive[i]) {
+                        <div class="flex flex-col gap-4">
+                          @for (clusterForm of $any(aspectForm).get('clusters')!.controls; track clusterForm; let j =
+                          $index) {
+                          <div class="border border-primary-border rounded-[80px] bg-neutral-10 p-3">
+                            <div class="flex gap-3 items-center">
+                              <div class="min-w-max flex flex-col gap-1">
+                                <div class="text-neutral-500 text-xs">Cluster Competency</div>
+                                <div class="text-center font-semibold text-sm">{{ clusterForm.value.cluster }}</div>
+                              </div>
+                              <div class="flex-grow flex flex-col gap-3 border-l border-l-primary-border px-4">
+                                <table class="w-full">
+                                  <thead>
+                                    <tr
+                                      class="text-center border border-b-2 border-x-white border-t-white border-b-primary-hover text-xs tracking-[0.5px] table-auto">
+                                      <th class="p-2 w-0">Desc</th>
+                                      @for (competencyForm of $any(clusterForm).get('competencies')!.controls; track
+                                      competencyForm) {
+                                      @if (competencyForm.value.min > 0) {
+                                      <th class="p-2">{{ competencyForm.value.competency }}</th>
+                                      }
+                                      }
+                                      @if (aspectForm.value.aspect === 'Kompetensi' &&
+                                      assessmentDetail.jabatan.jenisJabatan === 'Struktural') {
+                                      <th class="p-2">Percentage (%)</th>
+                                      }
+                                    </tr>
+                                  </thead>
+                                  <tbody>
+                                    <tr class="text-center text-xs tracking-[0.5px] border-b border-b-primary-border">
+                                      <td class="px-2 py-6">Requirement</td>
+                                      @for (competencyForm of $any(clusterForm).get('competencies')!.controls; track
+                                      competencyForm) {
+                                      @if (competencyForm.value.min > 0) {
+                                      <td>
+                                        <input [value]="competencyForm.value.min"
+                                          class="border w-6 h-10 text-center border-primary-border outline-none rounded-full text-p-md text-black appearance-none disabled:border-none disabled:bg-white"
+                                          type="text" disabled />
+                                      </td>
+                                      }
+                                      }
+                                      @if (aspectForm.value.aspect === 'Kompetensi' &&
+                                      assessmentDetail.jabatan.jenisJabatan === 'Struktural') {
+                                      <td>
+                                        <input [value]="clusterForm.value.bobot"
+                                          class="border w-6 h-10 text-center border-primary-border outline-none rounded-full text-p-md text-black appearance-none disabled:border-none disabled:bg-white"
+                                          type="text" disabled />
+                                      </td>
+                                      }
+                                    </tr>
+                                    <tr class="text-center text-xs tracking-[0.5px]">
+                                      <td class="py-6">Score</td>
+                                      @for (competencyForm of $any(clusterForm).get('competencies')!.controls; track
+                                      competencyForm) {
+                                      @if (competencyForm.value.min > 0) {
+                                      <td>
+                                        <input [value]="competencyForm.value.score"
+                                          class="border w-6 h-10 text-center outline-none rounded-full text-p-md appearance-none"
+                                          [class]="competencyForm.value.score >= competencyForm.value.min ? 'bg-[#CFF2CC] text-[#0FBD00]' : 'bg-[#F2CCCC] text-[#BD0000]'"
+                                          type="text" disabled />
+                                      </td>
+                                      }
+                                      }
+                                      @if (aspectForm.value.aspect === 'Kompetensi' &&
+                                      assessmentDetail.jabatan.jenisJabatan === 'Struktural') {
+                                      <td>
+                                        <input
+                                          [value]="percentagePerCluster[$any(aspectForm).get('clusters')!.controls.length * i + j]"
+                                          class="border w-8 h-10 text-center outline-none rounded-full text-p-md appearance-none bg-neutral-40"
+                                          type="text" disabled />
+                                      </td>
+                                      }
+                                    </tr>
+                                  </tbody>
+                                </table>
+                              </div>
+                            </div>
+                          </div>
+                          }
+                        </div>
+                        }
+                      </div>
+                      }
+                      }
+                      <div class="px-4">
+                        <app-tracking-assessment [data]="assessmentTrackData">
+                        </app-tracking-assessment>
+                        @if (role === 'ADMIN' || role === 'DIREKSI') {
+                        <app-document-uploaded [documentName]="document.docName" [uploadDate]="document.createdAt"
+                          [uploadBy]="document.createdBy" [profilePictureUrl]="document.docPath">
+                        </app-document-uploaded>
+                        }
+                      </div>
+                    </td>
+                  </tr>
+                  }
+                  }
+                </ng-container>
+              </ng-container>
+            </ng-container>
+            <ng-template #noData>
+              <tr>
+                <td class="min-w-full text-center py-3 text-gray-500" colspan="14">
+                  <fa-icon [icon]="faSadTear"></fa-icon>
+                  Sorry, data is empty.
+                </td>
+              </tr>
+            </ng-template>
+          </ng-template>
+        </tbody>
+      </table>
+    </div>
+    <ng-container *ngIf="assessmentInfo$ | async as assessmentInfo">
+      @if (assessmentInfo.totalItems > 0) {
+      <app-pagination [meta]="assessmentInfo" (getDataEvent)="fetchAssessmentData($event)">
+      </app-pagination>
+      }
+    </ng-container>
+  </div>
+</div>

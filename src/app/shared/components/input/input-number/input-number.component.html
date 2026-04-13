@@ -1,0 +1,21 @@
+<div class="flex flex-col gap-1">
+    <label
+      [for]="id"
+      class="flex flex-row items-center gap-0.5 text-p-md text-neutral-100"
+    >
+      {{ label }}
+      @if (isRequired) {
+      <span class="text-tertiary-tx-red text-p-md">*</span>
+      }
+    </label>
+    <input
+      [name]="id"
+      [id]="id"
+      class="border border-neutral-40 px-4 outline-none py-3 rounded-full text-p-md text-black appearance-none w-full disabled:bg-neutral-20 disabled:text-neutral-80 read-only:bg-neutral-20 read-only:text-neutral-80"
+      [placeholder]="placeholder"
+      [formControl]="control"
+      [readonly]="isDisabled"
+      type="number"
+    />
+  </div>
+  

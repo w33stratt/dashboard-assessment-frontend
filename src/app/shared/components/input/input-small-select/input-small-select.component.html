@@ -1,0 +1,10 @@
+<div class="relative w-full text-left">
+  <ng-select [formControl]="control" [readonly]="isDisabled">
+    <ng-option value="" disabled>Please select one</ng-option>
+    @for (item of data; track item.key) {
+    <ng-option [value]="item.key">
+      {{ item.value }}
+    </ng-option>
+    }
+  </ng-select>
+</div>

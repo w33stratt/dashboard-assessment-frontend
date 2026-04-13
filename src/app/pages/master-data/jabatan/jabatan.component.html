@@ -1,0 +1,102 @@
+<div class="flex flex-col gap-4">
+  <app-headerbar></app-headerbar>
+
+  <div
+    class="p-4 border border-primary-border rounded-[40px] bg-neutral-10 flex flex-col gap-6"
+  >
+    <div class="flex flex-row justify-between items-center">
+      <h2 class="text-subheading font-medium text-neutral-100 h-14 flex items-center">
+        Master Data Jabatan
+      </h2>
+      <div class="flex flex-row gap-3">
+        <app-button-link label="Add New" type="primary" href="add-new">
+          <fa-icon [icon]="faPlusCircle" class="text-xs"></fa-icon>
+        </app-button-link>
+      </div>
+    </div>
+    <table class="w-full">
+      <thead>
+        <tr
+          class="text-center border border-b-2 border-x-white border-t-white border-b-primary-hover text-p-md tracking-[0.5px] table-auto"
+        >
+          <th nowrap="nowrap" class="p-2 w-0">No.</th>
+          <th nowrap="nowrap" class="p-2">Jabatan</th>
+          <th nowrap="nowrap" class="p-2">Jenis Jabatan</th>
+          <th nowrap="nowrap" class="p-2">Status Requirement</th>
+          <th nowrap="nowrap" class="p-2 w-0">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <ng-container *ngIf="loading$ | async; else showData">
+          <tr>
+            <td colspan="5">
+              <app-loading-spinner [loading]="true"></app-loading-spinner>
+            </td>
+          </tr>
+        </ng-container>
+        <ng-template #showData>
+          <ng-container *ngIf="jabatanData$ | async as jabatanData">
+            <ng-container *ngIf="jabatanData.length > 0; else noData">
+              <ng-container *ngIf="jabatanInfo$ | async as jabatanInfo">
+                <tr
+                  *ngFor="let jabatanItem of jabatanData; let i = index"
+                  class="text-center border border-x-white border-t-white border-b-1 border-b-primary-border text-p-md tracking-[0.5px]"
+                >
+                  <td class="p-4">{{ jabatanInfo.perPage * (jabatanInfo.currentPage - 1) + i + 1 }}</td>
+                  <td>{{ jabatanItem.jabatan }}</td>
+                  <td>{{ jabatanItem.jenisJabatan | removeSpecialCharacter }}</td>
+                  <td>
+                    <div 
+                      class="w-fit px-2 rounded-full mx-auto border"
+                      [ngClass]="{
+                        'text-[#5FD355] bg-[#CFF2CC] border-[#5FD355]': jabatanItem.statusRequirement === 'Enable',
+                        'text-[#D35555] bg-[#F2CCCC] border-[#D35555]': jabatanItem.statusRequirement === 'Disable'
+                      }"
+                    >
+                      {{ jabatanItem.statusRequirement }}
+                    </div>
+                  </td>
+                  <td>
+                    <div class="flex justify-center">
+                      <div class="flex mx-auto gap-1">
+                        <app-button
+                          type="action-primary"
+                          (click)="editJabatan(jabatanItem.id)"
+                        >
+                          <fa-icon [icon]="faPencil"></fa-icon>
+                        </app-button>
+                        <app-button (click)="deleteJabatan(jabatanItem.id)" type="action-danger">
+                          <fa-icon [icon]="faTrash"></fa-icon>
+                        </app-button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              </ng-container>
+            </ng-container>
+          </ng-container>
+          <ng-template #noData>
+            <tr>
+              <td
+                class="min-w-full text-center py-3 text-gray-500"
+                colspan="14"
+              >
+                <fa-icon [icon]="faSadTear"></fa-icon>
+                Sorry, data is empty.
+              </td>
+            </tr>
+          </ng-template>
+        </ng-template>
+      </tbody>
+    </table>
+    <ng-container *ngIf="jabatanInfo$ | async as jabatanInfo">
+      @if (jabatanInfo.totalItems > 0) {
+      <app-pagination
+        [meta]="jabatanInfo"
+        (getDataEvent)="fetchDataJabatan($event)"
+      >
+      </app-pagination>
+      }
+    </ng-container>
+  </div>
+</div>

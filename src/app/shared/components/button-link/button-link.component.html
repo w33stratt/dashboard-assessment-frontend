@@ -1,0 +1,11 @@
+<a
+    [ngClass]="{
+        'btn-danger-not-active': type == 'danger-not-active',
+        'btn-primary': type == 'primary',
+        'btn-primary-not-active': type == 'primary-not-active'
+    }"
+    [routerLink]="href"
+>
+    {{ label }}
+    <ng-content></ng-content>
+</a>

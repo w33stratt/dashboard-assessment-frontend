@@ -1,0 +1,84 @@
+<aside class="max-w-[331px] w-full p-6 box-border">
+  <div class="flex flex-col gap-6">
+    <div class="flex flex-col gap-1 px-[16.5px] box-border">
+      <div class="w-full h-[52px]">
+        <img src="./../../../../assets/images/logo.png" alt="logo" />
+      </div>
+      <div class="text-p-md mt-2 tracking-[0.5px] font-semibold text-primary-hover">
+        Dashboard Assessment Center
+      </div>
+    </div>
+    <ul class="flex flex-col gap-3">
+      @for (menuItem of sidebarData; track menuItem.title) {
+        @if (menuItem.roles.includes(role)) {
+          <li>   
+            @if (menuItem.subMenu) {
+              <div
+                [class]="subMenuActive(menuItem.subMenu, currentUrl) ? 'menu menu-active' : 'menu hover:bg-gray-200 transition-all'"
+                (click)="resetSubMenuActive(); menuItem.isSubMenuActive = !menuItem.isSubMenuActive"
+              >
+                <div class="flex flex-row gap-2 items-center">
+                  <div
+                    class="w-12 h-12 p-3 box-border rounded-2xl flex justify-center transition-all"
+                    [class]="subMenuActive(menuItem.subMenu, currentUrl) ? 'bg-primary-pressed' : 'bg-white'"
+                  >
+                    <fa-icon [icon]="menuItem.icon"></fa-icon>
+                  </div>
+                  <span class="text-p-lg tracking-[0.5px]">
+                    {{ menuItem.title }}
+                  </span>
+                </div>
+                @if (menuItem.subMenu && menuItem.isSubMenuActive) {
+                  <fa-icon [icon]="faChevronUp"></fa-icon>
+                }
+                @else if (menuItem.subMenu && !menuItem.isSubMenuActive) {
+                  <fa-icon [icon]="faChevronDown"></fa-icon>
+                }
+              </div>
+            } @else {
+              <a [routerLink]="menuItem.path" routerLinkActive="menu-active" class="menu hover:bg-gray-200 transition-all">
+                <div class="flex items-center justify-between w-full">
+                  <div class="flex flex-row gap-2 items-center">
+                    <div
+                      class="w-12 h-12 p-3 box-border rounded-2xl flex justify-center transition-all"
+                      [class]="currentUrl.includes($any(menuItem.path)) ? 'bg-primary-pressed' : 'bg-white'"
+                    >
+                      <fa-icon [icon]="menuItem.icon"></fa-icon>
+                    </div>
+                    <span class="text-p-lg tracking-[0.5px]">
+                      {{ menuItem.title }}
+                    </span>
+                  </div>
+                </div>
+              </a>
+            }
+            @if (menuItem.isSubMenuActive) {
+              @for (subMenu of menuItem.subMenu; track subMenu.title) {
+                @if (subMenu.roles.includes(role)) {
+                  <div class="flex flex-row items-center justify-start text-neutral-70">
+                    <div class="w-12 h-12">
+                      <div class="w-[3px] mx-auto h-full bg-primary-pressed"></div>
+                    </div>
+                      <a 
+                        class="flex flex-1 items-center pl-3 pr-2 py-1.5 transition-all hover:bg-gradient-to-r hover:from-gray-200 hover:to-transparent"
+                        [routerLink]="subMenu.path"
+                        routerLinkActive="submenu-active"
+                      >
+                        <p class="text-p-lg flex-1">
+                          {{ subMenu.title }}
+                        </p>
+                        <div>
+                          <fa-icon [icon]="faArrowRight"></fa-icon>
+                        </div>
+                      </a>
+                  </div>
+                }
+              }
+            }
+          </li>
+        }
+      }
+    </ul>
+  </div>
+</aside>
+  

@@ -1,0 +1,71 @@
+<div class="flex flex-col gap-3">
+  <div class="flex justify-between items-center">
+    <div>
+      <div class="font-semibold">
+        List of Assessor QC
+        <span class="text-tertiary-tx-red text-p-md">*</span>
+      </div>
+      <div class="text-gray-500 text-xs">
+        You can multi select for Assessor QC
+      </div>
+    </div>
+    <app-button
+      label="Add New Assessor QC"
+      type="primary-full"
+      (click)="addAssessorQc()"
+    >
+    </app-button>
+  </div>
+  <hr class="w-full border-t border-t-primary-border" />
+  <table class="w-full">
+    <thead>
+      <tr
+        class="text-center border border-b-2 border-x-white border-t-white border-b-primary-hover text-p-md tracking-[0.5px] table-auto"
+      >
+        <th nowrap="nowrap" class="p-2">No.</th>
+        <th nowrap="nowrap" class="p-2 w-full">Nama Assessor QC</th>
+        <th nowrap="nowrap" class="p-2 min-w-[400px]">Aspect</th>
+        <th nowrap="nowrap" class="p-2">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (item of assessorQcList; track $index) {
+      <tr
+        class="text-center border border-x-white border-t-white border-b-1 border-b-primary-border text-p-md tracking-[0.5px]"
+      >
+        <td class="p-4">{{ $index + 1 }}</td>
+        <td>
+          <div class="max-w-[500px] mx-auto">
+            <app-input-small-select></app-input-small-select>
+          </div>
+        </td>
+        <td>
+          <div class="flex justify-center gap-2">
+            <span
+              class="border border-primary-border p-2 rounded-full flex items-center w-fit gap-1"
+            >
+              <input type="checkbox" class="cursor-pointer pr-2" />
+              Kompetensi
+            </span>
+            <span
+              class="border border-primary-border p-2 rounded-full flex items-center w-fit gap-1"
+            >
+              <input type="checkbox" class="cursor-pointer pr-2" />
+              Psikologis
+            </span>
+          </div>
+        </td>
+        <td>
+          <div class="flex justify-center">
+            @if ($index > 0) {
+            <app-button (click)="deleteAssessorQc(item)" type="action-danger">
+              <fa-icon [icon]="faTrash"></fa-icon>
+            </app-button>
+            }
+          </div>
+        </td>
+      </tr>
+      }
+    </tbody>
+  </table>
+</div>

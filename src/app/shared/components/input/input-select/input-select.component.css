@@ -1,0 +1,25 @@
+:host ::ng-deep .ng-select .ng-select-container {
+    border: 1px solid #e0e0e0 !important;
+    border-radius: 999px !important;
+    height: 50px !important;
+    cursor: text;
+}
+:host ::ng-deep .ng-select .ng-select-container .ng-value-container {
+    padding-left: 16px !important;
+    cursor: text;
+}
+:host ::ng-deep .ng-select .ng-select-container .ng-value-container .ng-input {
+    margin-top: 7px;
+}
+:host ::ng-deep .ng-select .ng-select-container .ng-value-container .ng-input>input {
+    padding-left: 6px !important;
+    cursor: text;
+}
+:host ::ng-deep .ng-dropdown-panel.ng-select-top {
+    border-color: #cccccc !important;
+    margin-bottom: 4px;
+}
+:host ::ng-deep .ng-dropdown-panel.ng-select-bottom {
+    border-color: #cccccc !important;
+    margin-top: 4px;
+}

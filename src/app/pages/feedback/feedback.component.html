@@ -1,0 +1,152 @@
+<div class="flex flex-col gap-4">
+    <app-headerbar></app-headerbar>
+
+    <div
+      class="p-4 border border-primary-border rounded-[40px] bg-neutral-10 flex flex-col gap-6"
+    >
+      <div class="flex flex-row justify-between items-center">
+        <h2 class="text-subheading font-medium text-neutral-100 h-14 flex items-center">
+          Feedback Application
+        </h2>
+        @if (role !== 'ADMIN') {
+          <div class="flex flex-row gap-3">
+            <app-button
+              (click)="showFeedbackModal()"
+              label="Add New"
+              type="primary"
+            >
+              <fa-icon [icon]="faPlusCircle" class="text-xs"></fa-icon>
+            </app-button>
+          </div>
+        }
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full">
+          <thead>
+            <tr
+              class="text-center border border-b-2 border-x-white border-t-white border-b-primary-hover text-p-md tracking-[0.5px] table-auto"
+            >
+              <th class="p-2 w-0">No.</th>
+              @if (role === 'ADMIN') {
+                <th class="p-2">Employee ID</th>
+              }
+              <th class="p-2">Level Of Feedback</th>
+              <th class="p-2">Reason Of Feedback</th>
+            </tr>
+          </thead>
+          <tbody>
+            <ng-container *ngIf="loading$ | async; else showData">
+              <tr>
+                <td colspan="10">
+                  <app-loading-spinner [loading]="true"></app-loading-spinner>
+                </td>
+              </tr>
+            </ng-container>
+            <ng-template #showData>
+              <ng-container *ngIf="feedbackData$ | async as feedbackData">
+                <ng-container *ngIf="feedbackData.length > 0; else noData">
+                  <ng-container *ngIf="feedbackInfo$ | async as feedbackInfo">
+                    @for (feedbackItem of feedbackData; track feedbackItem.id; let i = $index) {
+                      <tr class="text-center border border-x-white border-t-white border-b-1 border-b-primary-border text-p-md tracking-[0.5px]">
+                        <td class="p-4">{{ feedbackInfo.perPage * (feedbackInfo.currentPage - 1) + i + 1 }}</td>
+                        @if (role !== 'ADMIN') {
+                          <td class="px-4">{{ feedbackItem.personal_number }}</td>
+                        }
+                        <td class="px-4">
+                          @for (star of stars; track star) {
+                            <button
+                              type="button"
+                              [class]="feedbackItem.rating >= star ? 'text-yellow-500' : 'text-zinc-300'"
+                            >
+                              <span class="text-2xl">&#9733;</span>
+                            </button>
+                          }
+                        </td>
+                        <td class="px-4">{{ feedbackItem.review_text }}</td>
+                      </tr>
+                    }
+                  </ng-container>
+                </ng-container>
+              </ng-container>
+              <ng-template #noData>
+                <tr>
+                  <td
+                    class="min-w-full text-center py-3 text-gray-500"
+                    colspan="14"
+                  >
+                    <fa-icon [icon]="faSadTear"></fa-icon>
+                    Sorry, data is empty.
+                  </td>
+                </tr>
+              </ng-template>
+            </ng-template>
+          </tbody>
+        </table>
+      </div>
+      <ng-container *ngIf="feedbackInfo$ | async as feedbackInfo">
+        @if (feedbackInfo.totalItems > 0) {
+          <app-pagination
+            [meta]="feedbackInfo" 
+            (getDataEvent)="fetchFeedbackData($event)"
+          >
+          </app-pagination>
+        }
+      </ng-container>
+    </div>
+</div>
+
+<!-- Add Feedback Modal -->
+@if (isFeedbackModalActive) {
+  <app-modal title="Feedback">
+    <!-- Modal body -->
+    <app-modal-body>
+      <div>
+        <label class="block mb-2 text-sm font-medium text-gray-900">
+          Give your rating <span class="text-red-600">*</span>
+        </label>
+        <div class="flex gap-1 justify-center">
+          <button
+            *ngFor="let star of stars"
+            type="button"
+            [class]="formFeedback.value.rating >= star ? 'text-yellow-500' : 'text-zinc-300'"
+            (click)="setRating(star)"
+          >
+            <span style="font-size: 50px;">&#9733;</span>
+          </button>
+        </div>
+      </div>
+      <app-input-textarea
+        id="review"
+        label="What are the main reason for the rating ?"
+        placeholder="Please fill the main reason for the rating"
+        [rows]="3"
+        [abstractControl]="formFeedback.controls['review']"
+        [isRequired]="true"
+      >
+      </app-input-textarea>
+    </app-modal-body>
+    <!-- Modal footer -->
+    <app-modal-footer>
+      <button
+        (click)="closeFeedbackModal()"
+        class="text-p-md font-semibold bg-neutral-10 text-tertiary-tx-red border border-tertiary-tx-red rounded-full px-4 py-3 hover:bg-red-100 transition-all"
+        type="button"
+      >
+        Cancel
+      </button>
+      <button
+        (click)="submitFeedback()"
+        class="text-p-md font-semibold text-neutral-10 border border-primary-hover rounded-full px-4 py-3 transition-all"
+        type="button"
+        [disabled]="formFeedback.invalid"
+        [class]="
+          formFeedback.invalid ?
+            'bg-slate-300 pointer-events-none' : 
+            'bg-primary-hover hover:bg-blue-800'
+        " 
+      >
+        Submit
+      </button>
+    </app-modal-footer>
+  </app-modal>
+}

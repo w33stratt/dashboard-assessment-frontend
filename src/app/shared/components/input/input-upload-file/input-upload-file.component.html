@@ -1,0 +1,10 @@
+<label for="dropzone-file" class="flex flex-col items-center justify-center w-full bg-[#F5F5F5] border-2 border-gray-200 rounded-full cursor-pointer hover:bg-gray-50">
+    <div class="flex flex-col items-center justify-center p-2.5">
+        <p class="text-sm font-semibold flex flex-col items-center space-y-1">
+            <img src="../../../../../assets/icons/upload.svg" class="size-8 my-1 text-center" alt="Upload image">
+            <span class="font-bold text-center">Upload a file</span>
+            <span class="text-gray-400">Only {{ extension }} file can be uploaded & maks file 1 MB</span>
+        </p>
+    </div>
+    <input id="dropzone-file" (change)="onFileChange($event)" type="file" class="hidden" />
+</label>

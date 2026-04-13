@@ -1,0 +1,13 @@
+<input
+    [formControl]="control"
+    class="border text-center outline-none rounded-full text-p-md no-spinner"
+    [class]="isShowColor ? color : 'text-black'"
+    type="number"
+    [readonly]="isDisabled"
+    [ngClass]="{
+        'w-8 h-8 mx-auto': isCircle,
+        'w-6 h-10': !isCircle,
+        'border-none pointer-events-none': isDisabled,
+        'border-primary-border': !isDisabled
+    }"
+/>

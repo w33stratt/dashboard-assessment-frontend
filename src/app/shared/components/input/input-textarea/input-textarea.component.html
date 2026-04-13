@@ -1,0 +1,22 @@
+<div class="flex flex-col gap-1">
+    <label
+      [for]="id"
+      class="flex flex-row items-center gap-0.5 text-p-md text-neutral-100"
+    >
+      {{ label }}
+      @if (isRequired) {
+      <span class="text-tertiary-tx-red text-p-md">*</span>
+      }
+    </label>
+    <textarea 
+        [name]="id"
+        [id]="id"
+        [rows]="rows" 
+        [cols]="cols" 
+        [placeholder]="placeholder"
+        class="border border-neutral-40 px-4 outline-none py-3 rounded-3xl text-p-md text-black appearance-none w-full read-only:bg-[#f9f9f9]"
+        [formControl]="control"
+        [readonly]="isDisabled"
+    >
+    </textarea>
+  </div>

@@ -1,0 +1,143 @@
+<div class="flex flex-col gap-4">
+  <app-headerbar></app-headerbar>
+
+  <div
+    class="p-4 border border-primary-border rounded-[40px] bg-neutral-10 flex flex-col gap-6"
+  >
+    <div class="flex flex-row justify-between items-center">
+      <h2 class="text-subheading font-medium text-neutral-100 h-14 flex items-center">
+        Master Data Recommendation
+      </h2>
+      <div class="flex flex-row gap-3">
+        <app-button
+          (click)="showRecommendationModal('CREATE')"
+          label="Add New"
+          type="primary"
+        >
+          <fa-icon [icon]="faPlusCircle" class="text-xs"></fa-icon>
+        </app-button>
+      </div>
+    </div>
+    <table class="w-full">
+      <thead>
+        <tr
+          class="text-center border border-b-2 border-x-white border-t-white border-b-primary-hover text-p-md tracking-[0.5px] table-auto"
+        >
+          <th nowrap="nowrap" class="p-2">No.</th>
+          <th nowrap="nowrap" class="p-2 w-full">Recommendation</th>
+          <th nowrap="nowrap" class="p-2">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <ng-container *ngIf="loading$ | async; else showData">
+          <tr>
+            <td colspan="3">
+              <app-loading-spinner [loading]="true"></app-loading-spinner>
+            </td>
+          </tr>
+        </ng-container>
+        <ng-template #showData>
+          <ng-container *ngIf="recommendationData$ | async as recommendationData">
+            <ng-container *ngIf="recommendationData.length > 0; else noData">
+              <ng-container *ngIf="recommendationInfo$ | async as recommendationInfo">
+                <tr
+                  *ngFor="let recommendationItem of recommendationData; let i = index"
+                  class="text-center border border-x-white border-t-white border-b-1 border-b-primary-border text-p-md tracking-[0.5px]"
+                >
+                  <td class="p-4">{{ recommendationInfo.perPage * (recommendationInfo.currentPage - 1) + i + 1 }}</td>
+                  <td>{{ recommendationItem.recommendation }}</td>
+                  <td>
+                    <div class="flex justify-center">
+                      <div class="flex mx-auto gap-1">
+                        <app-button
+                          type="action-primary"
+                          (click)="
+                            showRecommendationModal('EDIT', recommendationItem)
+                          "
+                        >
+                          <fa-icon [icon]="faPencil"></fa-icon>
+                        </app-button>
+                        <app-button
+                          type="action-danger"
+                          (click)="deleteRecommendation(recommendationItem.id)"
+                        >
+                          <fa-icon [icon]="faTrash"></fa-icon>
+                        </app-button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              </ng-container>
+            </ng-container>
+          </ng-container>
+          <ng-template #noData>
+            <tr>
+              <td
+                class="min-w-full text-center py-3 text-gray-500"
+                colspan="14"
+              >
+                <fa-icon [icon]="faSadTear"></fa-icon>
+                Sorry, data is empty.
+              </td>
+            </tr>
+          </ng-template>
+        </ng-template>
+      </tbody>
+    </table>
+    <ng-container *ngIf="recommendationInfo$ | async as recommendationInfo">
+      @if (recommendationInfo.totalItems > 0) {
+      <app-pagination
+        [meta]="recommendationInfo"
+        (getDataEvent)="fetchDataRecommendation($event)"
+      >
+      </app-pagination>
+      }
+    </ng-container>
+  </div>
+</div>
+
+<!-- Add Plan Modal -->
+@if (isRecommendationModalActive) {
+<app-modal
+  [title]="
+    (actionType | capitalizeFirstLetter) +
+    (actionType === 'CREATE' ? ' New Recommendation' : 'Recommendation')
+  "
+>
+  <!-- Modal body -->
+  <app-modal-body>
+    <app-input-text
+      placeholder="Please fill this"
+      label="Recommendation"
+      [isRequired]="true"
+      [abstractControl]="formRecommendation.controls['recommendation']"
+    />
+    @if (formRecommendation.controls['recommendation'].errors?.['maxlength']?.requiredLength) {
+      <span class="text-xs text-red-400 px-3">Maximum {{ formRecommendation.controls['recommendation'].errors?.['maxlength']?.requiredLength }} characters</span>
+    }
+  </app-modal-body>
+  <!-- Modal footer -->
+  <app-modal-footer>
+    <button
+      (click)="closeRecommendationModal()"
+      class="text-p-md font-semibold bg-neutral-10 text-tertiary-tx-red border border-tertiary-tx-red rounded-full px-4 py-3 hover:bg-red-100 transition-all"
+      type="button"
+    >
+      Cancel
+    </button>
+    <button
+      (click)="onSubmit()"
+      class="text-p-md font-semibold text-neutral-10 border border-primary-hover rounded-full px-4 py-3 transition-all"
+      type="button"
+      [disabled]="formRecommendation.invalid"
+      [class]="
+        formRecommendation.invalid ?
+          'bg-slate-300 pointer-events-none' : 
+          'bg-primary-hover hover:bg-blue-800'
+      " 
+    >
+      Submit
+    </button>
+  </app-modal-footer>
+</app-modal>
+}

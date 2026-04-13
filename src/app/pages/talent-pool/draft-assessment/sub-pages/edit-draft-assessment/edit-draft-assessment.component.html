@@ -1,0 +1,357 @@
+<div class="flex flex-col gap-4">
+  <app-headerbar></app-headerbar>
+  
+  <div class="p-4 border rounded-[40px] bg-neutral-10 flex flex-col gap-6">
+    <div class="flex flex-col gap-6">
+      <div class="flex justify-between items-center">
+        <div class="grid grid-cols-3 gap-4 w-full">
+          <app-button type="primary" class="w-fit" (click)="backToDraftAssessment()">
+            <fa-icon [icon]="faChevronLeft" class="text-xs"></fa-icon>
+            <span>Back</span>
+          </app-button>
+          <div class="font-semibold m-auto justify-self-center">Edit</div>
+        </div>
+      </div>
+      <ng-container *ngIf="loading$ | async; else showData">
+        <div class="w-full py-3 text-center">
+          <app-loading-spinner [loading]="true"></app-loading-spinner>
+        </div>
+      </ng-container>
+      <ng-template #showData class="flex flex-col gap-6">
+        <div class="flex flex-col gap-6">
+          <div class="flex gap-3">
+            <div class="w-full">
+              <app-input-date 
+                label="Tanggal Assessment" 
+                [isRequired]="true"
+                [abstractControl]="formAssessment.controls['assessmentDate']" 
+              />
+            </div>
+            <div class="w-full">
+              <app-input-select 
+                label="Dinas" 
+                [data]="dinasData" 
+                [isRequired]="true"
+                [abstractControl]="formAssessment.controls['dinas']" 
+                [isDisabled]="true"
+              />
+            </div>
+            <div class="w-full">
+              <app-input-select 
+                label="Unit" 
+                [data]="unitData" 
+                [isRequired]="true"
+                [abstractControl]="formAssessment.controls['unit']" 
+                [isDisabled]="true"
+              />
+            </div>
+            <div class="w-full">
+              <app-input-select 
+                label="Nama Pegawai" 
+                [data]="personnelData" 
+                [isRequired]="true"
+                [abstractControl]="formAssessment.controls['personnelName']" 
+                [isDisabled]="true"
+              />
+            </div>
+            <div class="w-full">
+              <app-input-text 
+                placeholder="Please fill this" 
+                label="Nopeg" 
+                [isRequired]="true"
+                [abstractControl]="formAssessment.controls['personnelNumber']" 
+                [isDisabled]="true" 
+              />
+            </div>
+          </div>
+          <div class="flex gap-3">
+            <div class="w-full">
+              <app-input-text 
+                placeholder="Please fill this" 
+                label="Jabatan Saat Ini" 
+                [isRequired]="true"
+                [abstractControl]="formAssessment.controls['currentJabatan']" 
+                [isDisabled]="true" 
+              />
+            </div>
+            <div class="w-full">
+              <app-input-select 
+                label="Jenis Jabatan Yang Dituju" 
+                [data]="jenisJabatanData" 
+                [isRequired]="true"
+                [abstractControl]="formAssessment.controls['jenisJabatan']" 
+                [isDisabled]="true"
+              />
+            </div>
+            <div class="w-full">
+              <app-input-select 
+                label="Jabatan Yang Dituju" 
+                [data]="jabatanData"
+                [isRequired]="true"
+                [abstractControl]="formAssessment.controls['jabatanId']" 
+                [isDisabled]="true"
+              />
+            </div>
+            <div class="w-full">
+              <app-input-select 
+                label="Nama Assessor 1" 
+                [data]="assessorData" 
+                [isRequired]="true"
+                [abstractControl]="formAssessment.controls['assessorOneUsername']" 
+              />
+            </div>
+            <div class="w-full">
+              <app-input-select 
+                label="Nama Assessor 2" 
+                [data]="assessorData" 
+                [isRequired]="true"
+                [abstractControl]="formAssessment.controls['assessorTwoUsername']" 
+              />
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-col gap-3">
+          <div class="flex justify-between items-center">
+            <div>
+              <div class="font-semibold">
+                List of Assessor QC
+                <span class="text-tertiary-tx-red text-p-md">*</span>
+              </div>
+              <div class="text-gray-500 text-xs">
+                You can multi select for Assessor QC
+              </div>
+            </div>
+            <app-button label="Add New Assessor QC" type="primary-full" (click)="addAssessorQc()">
+              <fa-icon [icon]="faPlusCircle" class="text-xs"></fa-icon>
+            </app-button>
+          </div>
+          <hr class="w-full border-t border-t-primary-border" />
+          <table class="w-full">
+            <thead>
+              <tr
+                class="text-center border border-b-2 border-x-white border-t-white border-b-primary-hover text-p-md tracking-[0.5px] table-auto">
+                <th nowrap="nowrap" class="p-2">No.</th>
+                <th nowrap="nowrap" class="p-2 w-full">Nama Assessor QC</th>
+                <th nowrap="nowrap" class="p-2 min-w-[400px]">Aspect</th>
+                <th nowrap="nowrap" class="p-2">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (itemForm of assessorQC.controls; track itemForm; let i = $index) {
+                <tr
+                  class="text-center border border-x-white border-t-white border-b-1 border-b-primary-border text-p-md tracking-[0.5px]"
+                >
+                  <td class="p-4">{{ i + 1 }}</td>
+                  <td>
+                    <div class="max-w-[500px] mx-auto">
+                      <app-input-small-select
+                        [data]="assessorQCData"
+                        [abstractControl]="$any(itemForm).controls['assessorPersonnelNumber']"
+                      >
+                      </app-input-small-select>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="flex justify-center gap-2">
+                      @for (aspect of aspectData; track aspect) {
+                        <span
+                          class="border border-primary-border p-2 rounded-full flex items-center w-fit gap-1"
+                        >
+                          <input type="checkbox" [checked]="itemForm.value.aspect.includes(aspect)" [value]="aspect" class="cursor-pointer pr-2" (change)="onCheckboxChange($event, i)" />
+                          {{ aspect }}
+                        </span>
+                      }
+                    </div>
+                  </td>
+                  <td>
+                    <div class="flex justify-center">
+                      @if (i > 0) {
+                      <app-button (click)="deleteAssessorQc(i)" type="action-danger">
+                        <fa-icon [icon]="faTrash"></fa-icon>
+                      </app-button>
+                      }
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        <div class="flex flex-col gap-4">
+          <div class="flex justify-between items-center gap-6">
+            <div>
+              <div class="font-semibold">
+                Item Input Config
+                <span class="text-tertiary-tx-red text-p-md">*</span>
+              </div>
+              <div class="text-gray-500 text-xs">
+                If you select <strong>(Show All Item)</strong> that’s means show all
+                input with zero value. And then, if you select again
+                <strong>(Hide All Item)</strong> that’s means hide all input with
+                zero value.
+              </div>
+            </div>
+            <div class="w-max">
+              <button (click)="reloadMasterData()" class="text-primary-hover w-max font-semibold text-sm cursor-pointer hover:underline">
+                Reload Master Data
+              </button>
+            </div>
+            <app-button [label]="isAllItemActive ? 'Hide All Item' : 'Show All Item'" type="primary"
+              (click)="toggleAllItem()">
+              <fa-icon [icon]="isAllItemActive ? faEyeSlash : faEye" class="text-xs"></fa-icon>
+            </app-button>
+          </div>
+          <hr class="w-full border-t border-t-primary-border" />
+          @for (aspectForm of aspects.controls; track aspectForm; let i = $index) {
+            <div
+              class="flex flex-col gap-4 box-border border border-primary-border rounded-[40px] bg-primary-bg-2 relative"
+              [class]="isCollapseActive[i] ? 'px-4 pb-4 pt-24' : 'pt-[84px]'"
+            >
+              <div
+                class="absolute top-0 right-0 left-0 border border-primary-border rounded-[40px] bg-primary-hover p-4 flex justify-between items-center"
+              >
+              <div class="flex gap-3 text-neutral-10 items-center">
+                <div>
+                  <div class="text-xs text-neutral-40">Aspect</div>
+                  <div class="text-sm">{{ aspectForm.value.aspect }}</div>
+                </div>
+                <span class="w-2 h-2 bg-primary-border rounded-full"></span>
+                <div>
+                  <div class="text-xs text-neutral-40">Total Item</div>
+                  <div class="text-sm">{{ totalItemPerAspect[i] }}</div>
+                </div>
+                <span class="w-2 h-2 bg-primary-border rounded-full"></span>
+                <div>
+                  <div class="text-xs text-neutral-40">Item yang Diisi</div>
+                  <div class="text-sm">{{ itemFilledPerAspect[i] }}</div>
+                </div>
+                @if (aspectForm.value.aspect === 'Kompetensi' && formAssessment.value.jenisJabatan === 'Struktural') {
+                  <span class="w-2 h-2 bg-primary-border rounded-full"></span>
+                  <div>
+                    <div class="text-xs text-neutral-40">Bobot Total (%)</div>
+                    <div
+                      class="text-sm border border-green-600 text-green-600 bg-green-200 rounded-full px-2 w-fit"
+                    >
+                      {{ totalBobot }}
+                    </div>
+                  </div>
+                }
+              </div>
+                <div>
+                  <app-button
+                    label="Collapse"
+                    type="primary"
+                    (click)="toggleCollapse(i)"
+                  >
+                    <fa-icon
+                      [icon]="isCollapseActive[i] ? faEyeSlash : faEye"
+                      class="text-xs"
+                    ></fa-icon>
+                  </app-button>
+                </div>
+              </div>
+              @if (isCollapseActive[i]) {
+                <div class="flex flex-col gap-4">
+                  @for (clusterForm of $any(aspectForm).get('clusters')!.controls; track clusterForm; let j = $index) {
+                    <div
+                      class="border border-primary-border rounded-[80px] bg-neutral-10 p-3"
+                    >
+                      <div class="flex gap-3 items-center">
+                        <div class="min-w-max flex flex-col gap-1">
+                          <div class="text-neutral-500 text-xs">Cluster Competency</div>
+                          <div class="text-center font-semibold text-sm">
+                            {{ clusterForm.value.cluster }}
+                          </div>
+                        </div>
+                        <div
+                          class="flex-grow flex flex-col gap-3 px-4"
+                          [class]="aspectForm.value.aspect === 'Kompetensi' && formAssessment.value.jenisJabatan === 'Struktural' ? 'border-x border-x-primary-border' : 'border-l border-l-primary-border'"
+                        >
+                          <table class="w-full">
+                            <thead>
+                              <tr
+                                class="text-center border border-b-2 border-x-white border-t-white border-b-primary-hover text-xs tracking-[0.5px] table-auto"
+                              >
+                                <th class="p-2 w-0">Desc</th>
+                                @for (competencyForm of $any(clusterForm).get('competencies')!.controls; track competencyForm) {
+                                  @if (competencyForm.value.min > 0 || isAllItemActive || competencyForm.value.min === null) {
+                                    <th class="p-2">{{ competencyForm.value.competency }}</th>
+                                  }
+                                }
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr class="text-center text-xs tracking-[0.5px]">
+                                <td class="px-2 py-6">Requirement</td>
+                                @for (competencyForm of $any(clusterForm).get('competencies')!.controls; track competencyForm) {
+                                  @if (competencyForm.value.min > 0 || isAllItemActive || competencyForm.value.min === null) {
+                                    <td>
+                                      <app-input-small-text
+                                        [abstractControl]="competencyForm.controls['min']"
+                                      >
+                                      </app-input-small-text>
+                                    </td>
+                                  }
+                                }
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                        @if (aspectForm.value.aspect === 'Kompetensi' && formAssessment.value.jenisJabatan === 'Struktural') {
+                          <div class="text-sm min-w-max flex flex-col gap-1">
+                            <div class="font-semibold">Bobot (%)</div>
+                            <app-input-small-text
+                              [abstractControl]="clusterForm.controls['bobot']"
+                              [isCircle]="true"
+                            >
+                            </app-input-small-text>
+                          </div>
+                        }
+                      </div>
+                    </div>
+                  }
+                </div>
+              }
+            </div>
+          }
+          <span class="px-2 text-xs italic text-gray-500">* Scores : min. 0 and max. 6</span>
+        </div>
+        <div class="flex justify-center items-center gap-4">
+          <button
+            (click)="deleteAssessment()"
+            class="text-p-md font-semibold text-tertiary-tx-red hover:bg-red-50 rounded-full px-4 py-3 transition-all"
+            type="button"
+          >
+            Delete
+          </button>
+          <button
+            (click)="saveAsDraft()"
+            class="text-p-md font-semibold bg-neutral-10 rounded-full px-4 py-3 transition-all"
+            type="button"
+            [disabled]="formScores.invalid || formAssessment.invalid"
+            [class]="
+              formScores.invalid || formAssessment.invalid ?
+                'border border-neutral-60 text-neutral-60 text-pointer-events-none' : 
+                'text-primary-hover border border-primary-hover hover:bg-primary-bg-2'
+            " 
+          >
+            Save as Draft
+          </button>
+          <button
+            (click)="sendToNextStep()"
+            class="text-p-md font-semibold text-neutral-10 border border-primary-hover rounded-full px-4 py-3 transition-all"
+            type="button"
+            [disabled]="formScores.invalid || formAssessment.invalid"
+            [class]="
+              formScores.invalid || formAssessment.invalid ?
+                'bg-slate-300 pointer-events-none' : 
+                'bg-primary-hover hover:bg-blue-800'
+            " 
+          >
+            Send to Next Step
+          </button>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+</div>

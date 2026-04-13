@@ -1,0 +1,206 @@
+<div class="p-4 border border-primary-border rounded-[40px] bg-neutral-10 flex flex-col gap-6">
+  <div class="flex flex-row justify-between items-center">
+    <button
+      (click)="closeAddNewJabatan()"
+      class="text-p-md justify-center font-semibold bg-neutral-10 text-primary-hover border border-primary-hover rounded-full px-4 py-3 flex flex-row gap-2 items-center hover:bg-primary-bg-2 transition-all"
+      type="button"
+    >
+      <fa-icon [icon]="faChevronLeft" class="text-xs"></fa-icon>
+      Back
+    </button>
+    <h2 class="text-subheading font-medium text-neutral-100 h-14 flex items-center">{{ title }}</h2>
+    <span class="w-[82.97px]"></span>
+  </div>
+
+  @if (jabatanId) {
+    <ng-container *ngIf="loadingJabatanDetail$ | async; else showData">
+      <div class="w-full text-center">
+        <app-loading-spinner [loading]="true"></app-loading-spinner>
+      </div>
+    </ng-container>
+  } @else {
+    <ng-container *ngIf="loadingCompetency$ | async; else showData">
+      <div class="w-full text-center">
+        <app-loading-spinner [loading]="true"></app-loading-spinner>
+      </div>
+    </ng-container>
+  }
+  <ng-template #showData>
+    <div class="flex gap-3">
+      <div class="w-full">
+        <app-input-text
+          placeholder="Please fill this"
+          label="Jabatan"
+          [isRequired]="true"
+          [abstractControl]="formJob.controls['jabatan']"
+        />
+      </div>
+      <div class="w-full">
+        <app-input-select
+          label="Jenis Jabatan"
+          [data]="jenisJabatanData"
+          [isRequired]="true"
+          [abstractControl]="formJob.controls['jenisJabatan']"
+        />
+      </div>
+      <div class="w-full">
+        <app-input-select
+          label="Status Requirement"
+          [data]="statusData"
+          [isRequired]="true"
+          [abstractControl]="formJob.controls['statusRequirement']"
+        />
+      </div>
+    </div>
+    @if (formJob.value.jenisJabatan === 'Non_Struktural') {
+      <div class="w-full flex items-center gap-2">
+        <div>Aspect Calculate <span class="text-tertiary-tx-red text-p-md">*</span> : </div>
+        <div class="flex justify-start gap-2">
+          @for (aspect of aspectData; track aspect) {
+            <span
+              class="border border-primary-border p-2 rounded-full flex items-center w-fit gap-1"
+            >
+              <input type="checkbox" [checked]="aspectCalculate.includes(aspect.value)" [value]="aspect.key" class="cursor-pointer pr-2" (change)="onCheckboxChange($event)" />
+              {{ aspect.value }}
+            </span>
+          }
+        </div>
+      </div>
+    }
+    @if (formJob.value.jenisJabatan) {
+      <div class="flex flex-col gap-4">
+        @for (aspectForm of clusterRequirements.controls; track aspectForm; let i = $index) {
+          <div
+            class="flex flex-col gap-4 box-border border border-primary-border rounded-[40px] bg-primary-bg-2 relative"
+            [class]="isCollapseActive[i] ? 'px-4 pb-4 pt-24' : 'pt-[84px]'"
+          >
+            <div
+              class="absolute top-0 right-0 left-0 border border-primary-border rounded-[40px] bg-primary-hover p-4 flex justify-between items-center"
+            >
+              <div class="flex gap-3 text-neutral-10 items-center">
+                <div>
+                  <div class="text-xs text-neutral-40">Aspect</div>
+                  <div class="text-sm">{{ aspectForm.value.aspect }}</div>
+                </div>
+                <span class="w-2 h-2 bg-primary-border rounded-full"></span>
+                <div>
+                  <div class="text-xs text-neutral-40">Total Item</div>
+                  <div class="text-sm">{{ totalItemPerAspect[i] }}</div>
+                </div>
+                <span class="w-2 h-2 bg-primary-border rounded-full"></span>
+                <div>
+                  <div class="text-xs text-neutral-40">Item yang Diisi</div>
+                  <div class="text-sm">{{ itemFilledPerAspect[i] }}</div>
+                </div>
+                @if (aspectForm.value.aspect === 'Kompetensi' && formJob.value.jenisJabatan === 'Struktural') {
+                  <span class="w-2 h-2 bg-primary-border rounded-full"></span>
+                  <div>
+                    <div class="text-xs text-neutral-40">Bobot Total (%)</div>
+                    <div
+                      class="text-sm border border-green-600 text-green-600 bg-green-200 rounded-full px-2 w-fit"
+                    >
+                      {{ totalBobot }}
+                    </div>
+                  </div>
+                }
+              </div>
+              <div>
+                <app-button
+                  label="Collapse"
+                  type="primary"
+                  (click)="toggleCollapse(i)"
+                >
+                  <fa-icon
+                    [icon]="isCollapseActive[i] ? faEyeSlash : faEye"
+                    class="text-xs"
+                  ></fa-icon>
+                </app-button>
+              </div>
+            </div>
+            @if (isCollapseActive[i]) {
+            <div class="flex flex-col gap-4 transition-all duration-1000">
+              @for (clusterForm of $any(aspectForm).get('clusters')!.controls; track clusterForm) {
+                <div
+                  class="border border-primary-border rounded-[80px] bg-neutral-10 p-3"
+                >
+                  <div class="flex gap-3 items-center">
+                    <div class="min-w-max flex flex-col gap-1">
+                      <div class="text-neutral-500 text-xs">Cluster Competency</div>
+                      <div class="text-center font-semibold text-sm">
+                        {{ clusterForm.value.cluster }}
+                      </div>
+                    </div>
+                    <div
+                      class="flex-grow flex flex-col gap-3 px-4"
+                      [class]="aspectForm.value.aspect === 'Kompetensi' && formJob.value.jenisJabatan === 'Struktural' ? 'border-x border-x-primary-border' : 'border-l border-l-primary-border'"
+                    >
+                      <table class="w-full">
+                        <thead>
+                          <tr
+                            class="text-center border border-b-2 border-x-white border-t-white border-b-primary-hover text-xs tracking-[0.5px] table-auto"
+                          >
+                            <th class="p-2">Desc</th>
+                            @for (competencyForm of $any(clusterForm).get('competencies')!.controls; track competencyForm) {
+                              <th class="p-2">{{ competencyForm.value.competency }}</th>
+                            }
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr class="text-center text-xs tracking-[0.5px]">
+                            <td class="py-6">Requirement</td>
+                            @for (competencyForm of $any(clusterForm).get('competencies')!.controls; track competencyForm) {
+                              <td>
+                                <app-input-small-text
+                                  [abstractControl]="competencyForm.controls['score']"
+                                >
+                                </app-input-small-text>
+                              </td>
+                            }
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    @if (aspectForm.value.aspect === 'Kompetensi' && formJob.value.jenisJabatan === 'Struktural') {
+                      <div class="text-sm min-w-max flex flex-col gap-1">
+                        <div class="font-semibold">Bobot (%)</div>
+                        <app-input-small-text
+                          [abstractControl]="clusterForm.controls['bobot']"
+                          [isCircle]="true"
+                        >
+                        </app-input-small-text>
+                      </div>
+                    }
+                  </div>
+                </div>
+              }
+            </div>
+            }
+          </div>
+        }
+      </div>
+      <span class="px-2 text-xs italic text-gray-500">* Scores : min. 0 and max. 6</span>
+    }
+    <div class="flex justify-center items-center gap-4">
+      <button
+        (click)="onReset()"
+        class="text-p-md font-semibold bg-neutral-10 text-tertiary-tx-red border border-tertiary-tx-red rounded-full px-4 py-3 hover:bg-red-100 transition-all"
+        type="button"
+      >
+        Reset
+      </button>
+      <button
+        (click)="jabatanId ? onUpdate() : onSubmit()"
+        class="text-p-md font-semibold text-neutral-10 border border-primary-hover rounded-full px-4 py-3 transition-all"
+        type="button"
+        [disabled]="formJob.invalid"
+        [class]="
+          formJob.invalid ?
+            'bg-slate-300 pointer-events-none' : 
+            'bg-primary-hover hover:bg-blue-800'
+        " 
+      >
+        Save
+      </button>
+    </div>
+  </ng-template>
+</div>

@@ -1,0 +1,9 @@
+.menu {
+    @apply flex flex-row items-center justify-between pr-3 box-border w-full rounded-2xl text-neutral-70 cursor-pointer;
+}
+.menu-active {
+    @apply bg-primary-hover text-neutral-10;
+}
+.submenu-active {
+    @apply text-primary-hover;
+}

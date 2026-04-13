@@ -1,0 +1,116 @@
+@if (isShowTitle) {
+  <div class="relative w-full flex items-center justify-center py-8">
+    <div class="absolute inset-0 flex items-center">
+      <div class="w-1/2 border-t border-t-primary-border"></div>
+    </div>
+    <div class="relative z-10 bg-primary-bg-2 px-4 text-neutral-100">
+      Tracking of Assessment
+    </div>
+    <div class="absolute inset-0 flex items-center justify-end">
+      <div class="w-1/2 border-t border-t-primary-border"></div>
+    </div>
+  </div>
+}
+<div class="flex justify-center items-center">
+  <div class="flex gap-4 flex-row">
+    <div
+      class="border w-[332px] p-4 rounded-full"
+      [ngClass]="{
+        'bg-[#CFF2CC] border-[#5FD355]': data.statusInitialReview === 'Done',
+        'bg-primary-hover border-[#BAD5F9]': data.statusInitialReview === 'On_Progress',
+        'bg-[#F5F5F5] border-[#BAD5F9]': data.statusInitialReview === 'Not_Yet'
+      }"
+    >
+      <div class="flex gap-8 justify-between items-center">
+        <div class="flex flex-col">
+          <h1 class="font-semibold text-[12px]" [class]="data.statusInitialReview === 'On_Progress' ? 'text-white' : 'text-black'">
+            Assessor Initial Review
+          </h1>
+          <p class="font-semibold text-[12px]" [class]="data.statusInitialReview === 'On_Progress' ? 'text-[#E0E0E0]' : 'text-[#616161]'">
+            {{ data.initialReviewDate ? (data.initialReviewDate | date: 'dd MMMM yyyy') : '-' }}
+          </p>
+        </div>
+        <button
+          class="w-[89px] rounded-full border p-1"
+          [ngClass]="{
+            'bg-[#CFF2CC] text-[#5FD355] border-[#5FD355]': data.statusInitialReview === 'Done',
+            'bg-[#F9F1D8] text-[#ECD07C] border-[#ECD07C]': data.statusInitialReview === 'On_Progress',
+            'bg-[#F2CCCC] text-[#D35555] border-[#D35555]': data.statusInitialReview === 'Not_Yet'
+          }"
+        >
+          <h1 class="text-[12px] font-semibold">
+            {{ data.statusInitialReview | removeSpecialCharacter }}
+          </h1>
+        </button>
+      </div>
+    </div>
+  </div>
+  <hr class="w-full border-t" [class]="data.statusInitialReview === 'Done' ? 'border-t-[#5FD355]' : 'border-t-primary-border'" />
+  <div class="flex gap-4 flex-row">
+    <div
+      class="border w-[332px] p-4 rounded-full"
+      [ngClass]="{
+        'bg-[#CFF2CC] border-[#5FD355]': data.statusQcReview === 'Done',
+        'bg-primary-hover border-[#BAD5F9]': data.statusQcReview === 'On_Progress',
+        'bg-[#F5F5F5] border-[#BAD5F9]': data.statusQcReview === 'Not_Yet'
+      }"
+    >
+      <div class="flex gap-8 justify-between items-center">
+        <div class="flex flex-col">
+          <h1 class="font-semibold text-[12px]" [class]="data.statusQcReview === 'On_Progress' ? 'text-white' : 'text-black'">
+            Assessor QC
+          </h1>
+          <p class="font-semibold text-[12px]" [class]="data.statusQcReview === 'On_Progress' ? 'text-[#E0E0E0]' : 'text-[#616161]'">
+            {{ data.qcReviewDate ? (data.qcReviewDate | date: 'dd MMMM yyyy') : '-' }}
+          </p>
+        </div>
+        <button
+          class="w-[89px] rounded-full border p-1"
+          [ngClass]="{
+            'bg-[#CFF2CC] text-[#5FD355] border-[#5FD355]': data.statusQcReview === 'Done',
+            'bg-[#F9F1D8] text-[#ECD07C] border-[#ECD07C]': data.statusQcReview === 'On_Progress',
+            'bg-[#F2CCCC] text-[#D35555] border-[#D35555]': data.statusQcReview === 'Not_Yet'
+          }"
+        >
+          <h1 class="text-[12px] font-semibold">
+            {{ data.statusQcReview | removeSpecialCharacter }}
+          </h1>
+        </button>
+      </div>
+    </div>
+  </div>
+  <hr class="w-full border-t" [class]="data.statusQcReview === 'Done' ? 'border-t-[#5FD355]' : 'border-t-primary-border'" />
+  <div class="flex gap-4 flex-row">
+    <div
+      class="border w-[332px] p-4 rounded-full"
+      [ngClass]="{
+        'bg-[#CFF2CC] border-[#5FD355]': data.statusFinalization === 'Done',
+        'bg-primary-hover border-[#BAD5F9]': data.statusFinalization === 'On_Progress',
+        'bg-[#F5F5F5] border-[#BAD5F9]': data.statusFinalization === 'Not_Yet'
+      }"
+    >
+      <div class="flex gap-8 justify-between items-center">
+        <div class="flex flex-col">
+          <h1 class="font-semibold text-[12px]" [class]="data.statusFinalization === 'On_Progress' ? 'text-white' : 'text-black'">
+            Finalization
+          </h1>
+          <p class="font-semibold text-[12px]" [class]="data.statusFinalization === 'On_Progress' ? 'text-[#E0E0E0]' : 'text-[#616161]'">
+            {{ data.finalizationDate ? (data.finalizationDate | date: 'dd MMMM yyyy') : '-' }}
+          </p>
+        </div>
+        <button
+          class="w-[89px] rounded-full border p-1"
+          [ngClass]="{
+            'bg-[#CFF2CC] text-[#5FD355] border-[#5FD355]': data.statusFinalization === 'Done',
+            'bg-[#F9F1D8] text-[#ECD07C] border-[#ECD07C]': data.statusFinalization === 'On_Progress',
+            'bg-[#F2CCCC] text-[#D35555] border-[#D35555]': data.statusFinalization === 'Not_Yet'
+          }"
+        >
+          <h1 class="text-[12px] font-semibold">
+            {{ data.statusFinalization | removeSpecialCharacter }}
+          </h1>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

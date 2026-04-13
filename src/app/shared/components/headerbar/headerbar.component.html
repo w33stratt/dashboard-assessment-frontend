@@ -1,0 +1,70 @@
+<header class="flex flex-row justify-between w-full">
+    <app-breadcrumb></app-breadcrumb>
+    
+    <div class="flex flex-row gap-3 items-center">
+      <div class="relative">
+        <div class="flex gap-2">
+          @if (listUserRoles.length > 1) {
+            <button
+              (blur)="closeListRoles()"
+              (click)="toggleListRoles()"
+              class="px-4 py-2 rounded-full border border-transparent transition-all flex flex-row gap-3 items-center cursor-pointer hover:border-primary-border hover:bg-primary-bg-1"
+            >
+              <div class="flex flex-col items-start">
+                <p class="text-p-md font-semibold text-neutral-100">
+                  {{ role | removeSpecialCharacter }}
+                </p>
+              </div>
+              <fa-icon [icon]="isListRolesActive ? faChevronUp : faChevronDown" class="text-primary-hover text-xs w-5 h-5"></fa-icon>
+            </button>
+          }
+          <button
+            (blur)="closeLogout()"
+            (click)="toggleLogout()"
+            class="p-2 bg-white rounded-full border transition-all flex flex-row gap-3 items-center cursor-pointer border-primary-border hover:bg-primary-bg-1"
+          >
+            <div class="relative w-[34px] h-[34px] rounded-full overflow-hidden">
+              <img class="absolute object-cover" [src]="userInfo.personalImage" alt="user photo" (error)="userInfo.personalImage = '../../../../assets/images/default.jpeg'">>
+            </div>
+            <div class="flex flex-col items-start">
+              <p class="text-p-md font-semibold text-neutral-100">
+                {{ userInfo.personalName }}
+              </p>
+              <p class="text-p-sm font-medium text-neutral-70 leading-3">
+                {{ userInfo.personalUnit }}
+              </p>
+            </div>
+            <fa-icon [icon]="isLogoutActive ? faChevronUp : faChevronDown" class="text-primary-hover text-xs w-5 h-5"></fa-icon>
+          </button>
+        </div>
+        @if (isListRolesActive) {
+          <div class="bg-neutral-10 p-3 w-full text-p-md border border-primary-border absolute mt-2 rounded-lg text-neutral-100 shadow-lg z-10">
+            <div class="flex flex-col">
+              @for (role of listUserRoles; track role) {
+                <button 
+                  (click)="onRoleSelected(role)" 
+                  class="flex justify-between w-full px-3 py-1 hover:bg-gray-500 hover:text-neutral-10 rounded-lg transition-all"
+                >
+                  {{ role | removeSpecialCharacter }}
+                </button>
+              }
+            </div>
+          </div>
+        }
+        @if (isLogoutActive) {
+          <div class="bg-neutral-10 p-3 w-full text-p-md border border-primary-border absolute mt-2 rounded-lg text-neutral-100 shadow-lg z-10">
+            <div class="font-semibold">
+              {{ role | removeSpecialCharacter }} {{ role === 'PDCA' ? 'People' : '' }}
+            </div>
+            <button (click)="logout()" class="flex justify-between w-full px-3 py-1 hover:bg-gray-500 hover:text-neutral-10 rounded-lg transition-all">
+              Sign Out
+              <div class="flex items-center">
+                <fa-icon [icon]="faRightFromBracket"></fa-icon>
+              </div>
+            </button>
+          </div>
+        }
+      </div>
+    </div>
+</header>
+  

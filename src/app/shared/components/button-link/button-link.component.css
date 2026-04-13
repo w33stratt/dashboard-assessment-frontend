@@ -1,0 +1,9 @@
+.btn-primary {
+    @apply text-p-md justify-center font-semibold bg-neutral-10 text-primary-hover border border-primary-hover rounded-full px-4 py-3 flex flex-row gap-2 items-center hover:bg-primary-bg-2 transition-all;
+}
+.btn-primary-not-active {
+    @apply text-p-md justify-center font-semibold text-primary-hover border border-primary-hover rounded-xl p-2 flex flex-row gap-1 items-center;
+}
+.btn-danger {
+    @apply text-p-md justify-center font-semibold  text-tertiary-tx-red border border-tertiary-tx-red rounded-full p-2 hover:bg-red-100 transition-all;
+}
